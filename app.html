@@ -13,8 +13,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙</text></svg>">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
-<title>SubWhisper Pro v1.7.0 — App</title>
-<meta name="description" content="AI-powered subtitle generator with multi-pass translation in 75+ languages. Drop a video, get accurate SRT/VTT in minutes. €9/mo, 14-day free trial.">
+<title>SubWhisper Pro v1.7.1 — App</title>
+<meta name="description" content="AI-powered subtitle generator with multi-pass translation into 73 languages. Drop a video, get SRT, VTT, ASS, TXT or JSON files. Free trial without a card, then €9 for 30 days, no renewal.">
 <link rel="canonical" href="https://sub-whisper.com/">
 <meta property="og:title" content="SubWhisper Pro — AI Subtitle Generator & Translator">
 <meta property="og:description" content="AI-powered subtitle generator with multi-pass translation in 75+ languages.">
@@ -1134,7 +1134,7 @@ body.light .wt.cur{background:rgba(138,100,0,.2);box-shadow:0 0 0 1px rgba(138,1
 <header>
   <div class="logo">
     <div class="logo-text"><span class="logo-sub">Sub</span><span class="logo-whisper">Whisper</span></div>
-    <span class="ver-badge">Pro v1.7.0</span>
+    <span class="ver-badge">Pro v1.7.1</span>
   </div>
   <div class="hdr-r">
     <div id="apiBar" title="API keys configured" style="display:none">
@@ -1721,7 +1721,7 @@ body.light .wt.cur{background:rgba(138,100,0,.2);box-shadow:0 0 0 1px rgba(138,1
 </div>
 
 <footer>
-  <span class="ft">SubWhisper Pro v1.7.0</span>
+  <span class="ft">SubWhisper Pro v1.7.1</span>
   <span class="ft">Whisper &middot; 73 languages</span>
 </footer>
 
@@ -2000,7 +2000,7 @@ function getGatewayKey() {
 }
 var GATEWAY_URL = 'https://api-gateway-pro.quang101182.workers.dev';
 // v1.7.0 : lien de paiement du pack 30 jours (9 €, sans renouvellement). Vide => les boutons d'achat mènent à la page de vente.
-var PACK_CHECKOUT_URL = '';
+var PACK_CHECKOUT_URL = 'https://buy.polar.sh/polar_cl_j3DhY5AizAdVANauWxyfl6BBQtvT2lnt56Hse0nvRJS?checkout[success_url]=https%3A%2F%2Fsub-whisper.com%2Fapp.html%3Factivated%3D1';
 
 // v1.4.2 (05/10) : au demarrage DEUX verifications partent (0,3 s puis 1,5 s via pingAllApis) et peuvent se
 // chevaucher. Seule la PLUS RECENTE decide de la LED (une ancienne, lente ou en echec, ne repeint plus le
@@ -4836,7 +4836,7 @@ async function exportDiag() {
   var engine = getAIEngine();
   var diag = {
     type: 'DIAG',
-    version: 'pro-v1.7.0',
+    version: 'pro-v1.7.1',
     date: new Date().toISOString(),
     file: origName || 'unknown',
     lang_source: src,
@@ -6878,7 +6878,7 @@ if ('serviceWorker' in navigator) {
     <tr><td>Transcribe a video</td><td>Groq ★</td></tr>
     <tr><td>Transcribe + Translate</td><td>Groq + DeepSeek ou Gemini</td></tr>
     <tr><td>Best for CJK</td><td>Groq + DeepSeek</td></tr>
-    <tr><td>RICH word-level view</td><td>AssemblyAI (optionnel)</td></tr>
+    <tr><td>Word view (MAI-Transcribe-2 engine only)</td><td>None (included)</td></tr>
     <tr><td>Large cloud files</td><td>Groq + Worker CF + Fly.io</td></tr>
   </table>
 </div>
