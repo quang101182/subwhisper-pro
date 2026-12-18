@@ -2006,7 +2006,7 @@ var PACK_CHECKOUT_URL = '';
 // chevaucher. Seule la PLUS RECENTE decide de la LED (une ancienne, lente ou en echec, ne repeint plus le
 // rouge par-dessus un vert). Et une erreur JS APRES une connexion reussie n'est plus affichee « erreur reseau ».
 var _gwSeq = 0, _gwEnCours = null, _gwCleEnCours = null;
-var _gwRefus = null;   // v1.7.0 : dernier refus de /config (clé expirée / révoquée), relu par transcribe()
+var _gwRefus = null;   // v1.7.0 : dernier refus de /config (clé expirée / révoquée), réaffiché par handleFile() après son hideErr()
 // Une seule verification EN COURS par cle : un 2e appel pendant la 1re (pingAllApis a 1,5 s) attend son
 // resultat au lieu d'en lancer une autre qui pourrait expirer et repeindre la LED en rouge.
 function fetchGatewayConfig() {
