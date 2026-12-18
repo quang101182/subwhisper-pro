@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Arabic Subtitle Generator & Captioning Tool — AI-Powered | SubWhisper Pro</title>
-<meta name="description" content="Generate accurate Arabic subtitles and captions with RTL support from any video. AI-powered Arabic captioning tool handles Modern Standard Arabic and regional dialects with multi-pass translation.">
+<meta name="description" content="Generate Arabic subtitles from any video or audio with SubWhisper Pro: AI transcription (Whisper by default), multi-pass translation into 73 languages, SRT/VTT/TXT/ASS/JSON export, no watermark.">
 <meta property="og:title" content="Arabic Subtitle Generator & Captioning — AI-Powered | SubWhisper Pro">
-<meta property="og:description" content="Generate Arabic subtitles with proper RTL support and dialect handling. Multi-pass AI translation.">
+<meta property="og:description" content="Generate Arabic subtitles from any video: AI transcription, multi-pass translation, no watermark.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://sub-whisper.com/og-arabic-subtitle-generator.png">
 <meta property="og:url" content="https://sub-whisper.com/tools/arabic-subtitle-generator.html">
@@ -17,7 +17,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "SubWhisper Pro — Arabic Subtitle Generator",
-  "description": "AI-powered Arabic subtitle generator with RTL support, dialect handling, and multi-pass translation accuracy.",
+  "description": "Arabic subtitle generator: transcribe audio with an AI engine and translate subtitles to and from Arabic with multi-pass AI translation.",
   "url": "https://sub-whisper.com/tools/arabic-subtitle-generator.html",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Web",
@@ -26,10 +26,10 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "Can SubWhisper Pro translate Arabic subtitles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. SubWhisper Pro transcribes Arabic audio and translates between Arabic and 75+ languages. It handles RTL text direction, diacritical marks, and the significant differences between MSA and regional dialects."}},
-    {"@type": "Question", "name": "How accurate is AI Arabic subtitle translation?", "acceptedAnswer": {"@type": "Answer", "text": "SubWhisper Pro's multi-pass engine specifically addresses Arabic's root-based morphology, right-to-left rendering, and dialect variation, achieving significantly better results than single-pass tools."}},
-    {"@type": "Question", "name": "What subtitle formats can I export?", "acceptedAnswer": {"@type": "Answer", "text": "Export Arabic subtitles in SRT, VTT, ASS, TXT, and JSON. All formats preserve RTL text direction and Arabic character joining."}},
-    {"@type": "Question", "name": "How much does the Arabic subtitle generator cost?", "acceptedAnswer": {"@type": "Answer", "text": "€9/month with a 14-day free trial. Card required, nothing charged before day 14. Cancel anytime."}}
+    {"@type": "Question", "name": "Can SubWhisper Pro translate Arabic subtitles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. SubWhisper Pro transcribes Arabic audio with an AI engine (Whisper via Groq by default, or MAI-Transcribe-2) and translates subtitles between Arabic and 73 other languages, one target language at a time, with multi-pass AI translation."}},
+    {"@type": "Question", "name": "How accurate is AI Arabic subtitle translation?", "acceptedAnswer": {"@type": "Answer", "text": "We do not publish accuracy figures: results depend on the recording and the language pair. Multi-pass translation refines its own output, and the editor lets you correct the result before exporting. The free trial (10 minutes of audio, no card needed) lets you judge on your own file."}},
+    {"@type": "Question", "name": "What subtitle formats can I export?", "acceptedAnswer": {"@type": "Answer", "text": "You can export Arabic subtitles in SRT, VTT, TXT, ASS (fixed style) and JSON. SubWhisper Pro does not burn subtitles into the video; it gives you an ffmpeg command to copy if you have ffmpeg."}},
+    {"@type": "Question", "name": "How much does the Arabic subtitle generator cost?", "acceptedAnswer": {"@type": "Answer", "text": "SubWhisper Pro costs €9 for a 30-day pack with no renewal, up to 15 hours of transcription per calendar month, after a free trial of 10 minutes of audio with no card needed. A call counts against the quota only when the engine succeeds."}}
   ]
 },{
   "@context": "https://schema.org",
@@ -118,55 +118,55 @@ footer a{color:var(--accent);text-decoration:none}
 
 <section class="hero">
   <h1><em>Arabic Subtitle Generator</em> & Captioning Tool — AI-Powered Transcription & Translation</h1>
-  <p>Generate professional Arabic subtitles with full RTL support from any video or audio. SubWhisper Pro handles Modern Standard Arabic and regional dialects — Egyptian, Gulf, Levantine, Maghrebi — with multi-pass AI that preserves the natural flow of Arabic text.</p>
-  <a href="https://buy.polar.sh/polar_cl_ISvNmYqnooCwY9eHqcqILy5lboRnmKLvhUm7o36nucw" class="cta">Generate Arabic Subtitles Free</a>
-  <span class="price-tag">14 days free — then €9/mo</span>
+  <p>Generate Arabic subtitles from any video or audio file. SubWhisper Pro transcribes with an AI engine (Whisper by default, or MAI-Transcribe-2) and translates subtitles with multi-pass AI, one target language at a time, into 73 languages including Arabic. Review and edit the result, then export with no watermark.</p>
+  <a href="https://buy.polar.sh/polar_cl_ISvNmYqnooCwY9eHqcqILy5lboRnmKLvhUm7o36nucw" class="cta">Try SubWhisper Pro Free</a>
+  <span class="price-tag">10 free minutes — then €9 per 30-day pack</span>
 </section>
 
 <section class="how">
   <h2>How It Works</h2>
   <div class="steps">
-    <div class="step"><div class="step-num">1</div><h4>Drop Your File</h4><p>MP4, MKV, MOV, MP3, WAV — up to 5 GB</p></div>
+    <div class="step"><div class="step-num">1</div><h4>Drop Your File</h4><p>Video or audio file; the audio track is extracted in your browser</p></div>
     <div class="step"><div class="step-num">2</div><h4>Select Arabic</h4><p>Choose Arabic as source or target language</p></div>
-    <div class="step"><div class="step-num">3</div><h4>Download SRT</h4><p>AI transcribes, translates, and cleans up automatically</p></div>
+    <div class="step"><div class="step-num">3</div><h4>Download SRT</h4><p>Transcribe, review and edit, translate, export SRT and more</p></div>
   </div>
 </section>
 
 <section class="content">
-  <h2>Why SubWhisper Pro for Arabic Subtitles?</h2>
-  <p>Arabic is spoken by over 420 million people across 26 countries, stretching from Morocco to Iraq. It is the official language of the Arab League, a liturgical language for nearly two billion Muslims, and one of the six official languages of the United Nations. The Arabic-speaking digital audience is growing rapidly — MENA region internet penetration has surpassed 70% — making Arabic subtitles essential for any creator targeting this massive market.</p>
+  <h2>Arabic Subtitles: What to Know</h2>
+  <p>Arabic is spoken by hundreds of millions of people across the Middle East and North Africa, from Morocco to Iraq. It is one of the six official languages of the United Nations, and the Arabic-speaking online audience keeps growing, which makes Arabic subtitles essential for creators targeting this region.</p>
 
   <h3>RTL Text Direction — The Fundamental Challenge</h3>
-  <p>Arabic is a right-to-left (RTL) language, and this single fact breaks most subtitle generators. RTL text in subtitle files requires proper Unicode bidirectional markers, correct line-break behavior, and accurate rendering when mixed with left-to-right elements like numbers, brand names, or English words. A subtitle line containing "iPhone 15" embedded in an Arabic sentence will render incorrectly without proper bidi handling. SubWhisper Pro generates subtitle files with correct directional markers, ensuring Arabic text displays properly on every player — from VLC to YouTube to broadcast systems.</p>
+  <p>Arabic is a right-to-left (RTL) language, and this fact breaks many subtitle workflows. RTL text in subtitle files needs correct line-break behaviour and proper rendering when mixed with left-to-right elements like numbers, brand names, or English words. Check how your player displays mixed-direction lines before publishing.</p>
 
   <h3>Dialect Diversity</h3>
-  <p>The gap between Modern Standard Arabic (MSA) and spoken dialects is enormous — comparable to the difference between Latin and modern Romance languages. Egyptian Arabic, spoken by over 100 million people, has distinct vocabulary and grammar from Gulf Arabic (UAE, Saudi Arabia, Qatar) or Levantine Arabic (Lebanon, Syria, Jordan). A creator producing content in Egyptian dialect needs subtitles that reflect Egyptian speech patterns, not MSA text that no one actually speaks in daily life. SubWhisper Pro's multi-pass engine can transcribe dialectal Arabic and translate it while preserving the register appropriate to your content.</p>
+  <p>The gap between Modern Standard Arabic (MSA) and spoken dialects is large. Egyptian Arabic, Gulf Arabic and Levantine Arabic each have distinct vocabulary and grammar. A creator producing content in Egyptian dialect needs subtitles that reflect Egyptian speech, not MSA text that no one speaks in daily life. Whisper, SubWhisper Pro's default engine, was trained on diverse audio; results with dialects vary, so review the output.</p>
 
   <h3>Root-Based Morphology</h3>
-  <p>Arabic's root-based word formation system means that a single three-letter root can generate dozens of related words with different meanings. The root k-t-b produces "kitab" (book), "kataba" (he wrote), "maktaba" (library), and "kaatib" (writer). Context is essential for correct translation, and single-pass tools frequently choose the wrong derivation. SubWhisper Pro's verification pass cross-checks word choices against sentence context, reducing these morphological errors significantly.</p>
+  <p>Arabic's root-based word formation means that a single three-letter root can generate dozens of related words. Context is essential for correct translation. SubWhisper Pro's multi-pass translation refines its own output in additional passes; review word choices in the editor before publishing.</p>
 
   <h3>Features Built for Arabic Content</h3>
   <ul>
-    <li>Full RTL support with proper Unicode bidirectional markers</li>
-    <li>Correct mixed-direction handling (Arabic + numbers + English)</li>
-    <li>MSA and dialect-aware transcription (Egyptian, Gulf, Levantine, Maghrebi)</li>
-    <li>Diacritical mark (tashkeel) preservation when present in source</li>
-    <li>Translation between Arabic and 75+ languages</li>
-    <li>Export in SRT, VTT, ASS, TXT, and JSON with RTL encoding</li>
+    <li>Subtitles written in Arabic script; check RTL rendering in your player</li>
+    <li>Transcription of Arabic audio with the Whisper engine (via Groq) or MAI-Transcribe-2</li>
+    <li>Translation between Arabic and 73 languages, one target language at a time</li>
+    <li>AI cleanup, search and replace, timing shift and block splitting in the editor</li>
+    <li>Preview the subtitles on the video before exporting</li>
+    <li>Export in SRT, VTT, TXT, ASS (fixed style), and JSON (UTF-8)</li>
   </ul>
 </section>
 
 <section class="compare">
-  <h2>Arabic Subtitles: SubWhisper Pro vs Alternatives</h2>
+  <h2>Arabic Subtitles: SubWhisper Pro and Alternatives</h2>
   <table>
     <thead><tr><th>Feature</th><th>VEED</th><th>Manual Translation</th><th class="pro-col">SubWhisper Pro</th></tr></thead>
     <tbody>
-      <tr><td>Price</td><td>$24/mo</td><td>$0.12–0.25/word</td><td class="pro-col">€9/mo</td></tr>
-      <tr><td>RTL Support</td><td>Partial</td><td><span class="check">&#10003;</span></td><td class="pro-col"><span class="check">&#10003;</span> Full bidi</td></tr>
-      <tr><td>Dialect Handling</td><td>MSA only</td><td><span class="check">&#10003;</span> Native</td><td class="pro-col"><span class="check">&#10003;</span> Multi-dialect</td></tr>
-      <tr><td>Translation Quality</td><td>Single pass</td><td>Human-level</td><td class="pro-col">Multi-pass AI</td></tr>
-      <tr><td>Turnaround Time</td><td>Minutes</td><td>Days</td><td class="pro-col">Minutes</td></tr>
-      <tr><td>ASS Export</td><td><span class="cross">&#10007;</span></td><td>N/A</td><td class="pro-col"><span class="check">&#10003;</span></td></tr>
+      <tr><td>Price</td><td>See VEED's pricing page</td><td>Varies by translator</td><td class="pro-col">€9 per 30-day pack</td></tr>
+      <tr><td>RTL text</td><td>Not verified</td><td><span class="check">&#10003;</span></td><td class="pro-col"><span class="check">&#10003;</span> Depends on the engine; review in the editor</td></tr>
+      <tr><td>Dialects</td><td>Not verified</td><td><span class="check">&#10003;</span> Native</td><td class="pro-col"><span class="check">&#10003;</span> Depends on the engine; review in the editor</td></tr>
+      <tr><td>Translation Quality</td><td>Not verified</td><td>Human-level</td><td class="pro-col">Multi-pass AI</td></tr>
+      <tr><td>Turnaround Time</td><td>See site</td><td>Days</td><td class="pro-col">Minutes, depending on engine and connection</td></tr>
+      <tr><td>ASS Export</td><td><span class="cross">&#10007;</span> Not verified</td><td>N/A</td><td class="pro-col"><span class="check">&#10003;</span></td></tr>
     </tbody>
   </table>
 </section>
@@ -176,30 +176,30 @@ footer a{color:var(--accent);text-decoration:none}
   <div class="faq-list">
     <div class="faq-item">
       <div class="faq-question">What is Arabic captioning and how does it differ from subtitling?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">Arabic captioning includes the spoken dialogue plus non-speech information (sound effects, music cues, speaker identification) and is primarily used for accessibility. Arabic subtitling typically contains only the spoken dialogue and is used for translation or comprehension support. SubWhisper Pro produces both — generate arabic captions for accessibility-compliant video, or subtitles for international audiences with the same AI engine.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">Arabic captioning includes the spoken dialogue plus non-speech information (sound effects, music cues) and is primarily used for accessibility. Arabic subtitling typically contains only the spoken dialogue and is used for translation or comprehension support. SubWhisper Pro transcribes speech; it does not detect speakers or label sound effects, so add those by hand in the editor if you need captions for accessibility.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">Can SubWhisper Pro translate Arabic subtitles to English?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">Yes. Transcribe Arabic audio and translate to English or any of 75+ supported languages. The multi-pass engine handles the fundamental structural differences between Arabic (VSO word order, root-based morphology) and English, producing natural translations rather than awkward literal renderings.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">Yes. Transcribe Arabic audio, then translate the subtitles into one target language at a time, among 73 including English, Spanish, German, Japanese, Arabic and more. For another language, relaunch the translation. The multi-pass engine refines its own output; review the result before publishing.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">How accurate is AI Arabic subtitle translation?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">Arabic is challenging for AI due to its root-based morphology, dialect diversity, and RTL complexity. SubWhisper Pro's multi-pass approach runs a dedicated verification pass that checks contextual word choice, bidi rendering, and dialect consistency — significantly outperforming single-pass tools.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">We do not publish accuracy figures: results depend on the recording and the language pair. Multi-pass translation refines its own output, and the editor lets you correct the result before exporting. The free trial (10 minutes of audio, no card needed) lets you judge on your own file.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">What subtitle formats are available for Arabic export?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">Export in SRT, VTT, ASS, TXT, and JSON. All formats include proper RTL encoding and Unicode bidirectional markers so Arabic text renders correctly on any player or platform.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">SRT, VTT, ASS (fixed style), plain TXT, and JSON. SRT is the most widely used format for YouTube, Premiere Pro, and DaVinci Resolve. SubWhisper Pro does not burn subtitles into the video; it gives you an ffmpeg command to copy if you have ffmpeg.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">How much does the Arabic subtitle generator cost?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">€9/month with a 14-day free trial. Card required, nothing charged before day 14. Professional Arabic translation costs $0.12–0.25 per word, making manual subtitling prohibitively expensive for regular content. SubWhisper Pro offers unlimited use at a flat rate.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">€9 for a 30-day pack, no renewal, up to 15 hours of transcription per calendar month, after a free trial of 10 minutes of audio with no card needed. A call counts against the quota only when the engine succeeds.</div></div>
     </div>
   </div>
 </section>
 
 <section class="final-cta">
   <h2>Start Generating Arabic Subtitles Today</h2>
-  <p>14-day free trial. Card required, nothing charged before day 14.</p>
+  <p>10 free minutes of audio, no card needed. Then €9 for a 30-day pack, no renewal.</p>
   <a href="https://buy.polar.sh/polar_cl_ISvNmYqnooCwY9eHqcqILy5lboRnmKLvhUm7o36nucw" class="cta">Start Free Trial</a>
 </section>
 

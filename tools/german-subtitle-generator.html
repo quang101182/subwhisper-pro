@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>German Subtitle Generator & Captioning Tool — AI-Powered | SubWhisper Pro</title>
-<meta name="description" content="Generate accurate German subtitles and captions from any video or audio. AI-powered transcription handles compound words, case system, and DACH regional differences with multi-pass translation.">
+<meta name="description" content="Generate German subtitles from any video or audio with SubWhisper Pro: AI transcription (Whisper by default), multi-pass translation into 73 languages, SRT/VTT/TXT/ASS/JSON export, no watermark.">
 <meta property="og:title" content="German Subtitle Generator & Captioning — AI-Powered | SubWhisper Pro">
-<meta property="og:description" content="Generate accurate German subtitles with compound word handling and DACH dialect support. Multi-pass AI.">
+<meta property="og:description" content="Generate German subtitles from any video: AI transcription, multi-pass translation, no watermark.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://sub-whisper.com/og-german-subtitle-generator.png">
 <meta property="og:url" content="https://sub-whisper.com/tools/german-subtitle-generator.html">
@@ -17,7 +17,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "SubWhisper Pro — German Subtitle Generator",
-  "description": "AI-powered German subtitle generator with compound word handling, case system verification, and DACH dialect support.",
+  "description": "German subtitle generator: transcribe audio with an AI engine and translate subtitles to and from German with multi-pass AI translation.",
   "url": "https://sub-whisper.com/tools/german-subtitle-generator.html",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Web",
@@ -26,10 +26,10 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "Can SubWhisper Pro translate German subtitles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. SubWhisper Pro transcribes German audio and translates between German and 75+ languages with multi-pass AI that handles compound words, grammatical cases, and verb-final word order."}},
-    {"@type": "Question", "name": "How accurate is AI German subtitle translation?", "acceptedAnswer": {"@type": "Answer", "text": "SubWhisper Pro's multi-pass engine verifies case endings, separable verb particles, and compound word boundaries — common failure points for single-pass German translation."}},
-    {"@type": "Question", "name": "What subtitle formats can I export?", "acceptedAnswer": {"@type": "Answer", "text": "Export German subtitles in SRT, VTT, ASS, TXT, and JSON. All formats support German special characters (umlauts, eszett)."}},
-    {"@type": "Question", "name": "How much does the German subtitle generator cost?", "acceptedAnswer": {"@type": "Answer", "text": "€9/month with a 14-day free trial. Card required, nothing charged before day 14. Cancel anytime."}}
+    {"@type": "Question", "name": "Can SubWhisper Pro translate German subtitles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. SubWhisper Pro transcribes German audio with an AI engine (Whisper via Groq by default, or MAI-Transcribe-2) and translates subtitles between German and 73 other languages, one target language at a time, with multi-pass AI translation."}},
+    {"@type": "Question", "name": "How accurate is AI German subtitle translation?", "acceptedAnswer": {"@type": "Answer", "text": "We do not publish accuracy figures: results depend on the recording and the language pair. Multi-pass translation refines its own output, and the editor lets you correct the result before exporting. The free trial (10 minutes of audio, no card needed) lets you judge on your own file."}},
+    {"@type": "Question", "name": "What subtitle formats can I export?", "acceptedAnswer": {"@type": "Answer", "text": "You can export German subtitles in SRT, VTT, TXT, ASS (fixed style) and JSON. SubWhisper Pro does not burn subtitles into the video; it gives you an ffmpeg command to copy if you have ffmpeg."}},
+    {"@type": "Question", "name": "How much does the German subtitle generator cost?", "acceptedAnswer": {"@type": "Answer", "text": "SubWhisper Pro costs €9 for a 30-day pack with no renewal, up to 15 hours of transcription per calendar month, after a free trial of 10 minutes of audio with no card needed. A call counts against the quota only when the engine succeeds."}}
   ]
 },{
   "@context": "https://schema.org",
@@ -118,55 +118,55 @@ footer a{color:var(--accent);text-decoration:none}
 
 <section class="hero">
   <h1><em>German Subtitle Generator</em> & Captioning Tool — AI-Powered Transcription & Translation</h1>
-  <p>Create professional German subtitles from any video or audio. SubWhisper Pro's multi-pass AI handles the complexities that make German notoriously difficult for subtitle tools — compound words, separable verbs, and the four grammatical cases.</p>
-  <a href="https://buy.polar.sh/polar_cl_ISvNmYqnooCwY9eHqcqILy5lboRnmKLvhUm7o36nucw" class="cta">Generate German Subtitles Free</a>
-  <span class="price-tag">14 days free — then €9/mo</span>
+  <p>Generate German subtitles from any video or audio file. SubWhisper Pro transcribes with an AI engine (Whisper by default, or MAI-Transcribe-2) and translates subtitles with multi-pass AI, one target language at a time, into 73 languages including German. Review and edit the result, then export with no watermark.</p>
+  <a href="https://buy.polar.sh/polar_cl_ISvNmYqnooCwY9eHqcqILy5lboRnmKLvhUm7o36nucw" class="cta">Try SubWhisper Pro Free</a>
+  <span class="price-tag">10 free minutes — then €9 per 30-day pack</span>
 </section>
 
 <section class="how">
   <h2>How It Works</h2>
   <div class="steps">
-    <div class="step"><div class="step-num">1</div><h4>Drop Your File</h4><p>MP4, MKV, MOV, MP3, WAV — up to 5 GB</p></div>
+    <div class="step"><div class="step-num">1</div><h4>Drop Your File</h4><p>Video or audio file; the audio track is extracted in your browser</p></div>
     <div class="step"><div class="step-num">2</div><h4>Select German</h4><p>Choose German as source or target language</p></div>
-    <div class="step"><div class="step-num">3</div><h4>Download SRT</h4><p>AI transcribes, translates, and cleans up automatically</p></div>
+    <div class="step"><div class="step-num">3</div><h4>Download SRT</h4><p>Transcribe, review and edit, translate, export SRT and more</p></div>
   </div>
 </section>
 
 <section class="content">
-  <h2>Why SubWhisper Pro for German Subtitles?</h2>
-  <p>German is the most widely spoken native language in the European Union, with over 100 million native speakers across Germany, Austria, Switzerland, Luxembourg, Liechtenstein, and parts of Belgium and Italy. Germany alone is Europe's largest economy, and the DACH region (Deutschland, Austria, Confoederatio Helvetica) represents one of the highest-spending digital content markets in the world. Reaching this audience with quality subtitles is a competitive advantage that many creators overlook.</p>
+  <h2>German Subtitles: What to Know</h2>
+  <p>German is the most widely spoken native language in the European Union, with around 100 million native speakers across Germany, Austria, Switzerland, Luxembourg, Liechtenstein, and parts of Belgium and Italy. Reaching this audience with subtitles is a reasonable step for any creator publishing in or into German.</p>
 
   <h3>Compound Words — German's Signature Challenge</h3>
-  <p>German is famous for its compound nouns — words like "Rindfleischetikettierungsueberwachungsaufgabenuebertragungsgesetz" (a real word from German legislation). While most compounds are shorter, they pose a real challenge for subtitle tools. A compound like "Handschuhfach" (glove compartment) must be understood as a single concept, not three separate words. More critically, subtitle line breaks must never split a compound word. SubWhisper Pro's morphological analysis identifies compound boundaries and ensures line breaks fall at natural reading points.</p>
+  <p>German is famous for its compound nouns. A compound like "Handschuhfach" (glove compartment) must be understood as a single concept, not three separate words, and subtitle line breaks must never split a compound. Review block boundaries in the editor before publishing.</p>
 
   <h3>Separable Verbs and Word Order</h3>
-  <p>German's verb-second rule in main clauses and verb-final rule in subordinate clauses means the most important part of the sentence often comes last. "Ich rufe dich morgen an" — the "an" at the end completely changes the meaning of "rufe." Single-pass translation tools frequently lose track of separable verb particles, producing translations where the prefix and stem are disconnected or where the wrong verb meaning is selected. SubWhisper Pro's second pass specifically verifies that separable verbs are correctly reassembled and translated as complete units.</p>
+  <p>German's verb-second rule in main clauses and verb-final rule in subordinate clauses means the most important part of the sentence often comes last. "Ich rufe dich morgen an": the "an" at the end changes the meaning of "rufe." Machine translation can lose track of separable verb particles, so review the output.</p>
 
   <h3>The Four Cases</h3>
-  <p>German's four grammatical cases (Nominativ, Akkusativ, Dativ, Genitiv) affect articles, adjectives, and pronouns throughout every sentence. Getting case endings wrong — "dem" vs "den" vs "der" — immediately signals poor quality to native German speakers. SubWhisper Pro's verification pass checks case agreement across the sentence, catching errors that even some professional translators miss under time pressure.</p>
+  <p>German's four grammatical cases affect articles, adjectives, and pronouns throughout every sentence. Getting case endings wrong immediately signals poor quality to native speakers. SubWhisper Pro's multi-pass translation refines its own output; check case agreement in the editor before publishing.</p>
 
   <h3>Features Built for German Content</h3>
   <ul>
-    <li>Compound word recognition with correct line-break placement</li>
-    <li>Separable verb particle tracking across clauses</li>
-    <li>Four-case agreement verification in multi-pass mode</li>
-    <li>DACH regional vocabulary support (Bundesdeutsch, Austrian, Swiss German)</li>
-    <li>Proper umlaut and eszett character handling in all export formats</li>
-    <li>Translation between German and 75+ languages</li>
+    <li>Transcription of German audio with the Whisper engine (via Groq) or MAI-Transcribe-2</li>
+    <li>Translation between German and 73 languages, one target language at a time</li>
+    <li>Umlauts and eszett kept as produced; edit them in the editor</li>
+    <li>AI cleanup, search and replace, timing shift and block splitting in the editor</li>
+    <li>Preview the subtitles on the video before exporting</li>
+    <li>Export in SRT, VTT, TXT, ASS (fixed style), and JSON formats</li>
   </ul>
 </section>
 
 <section class="compare">
-  <h2>German Subtitles: SubWhisper Pro vs Alternatives</h2>
+  <h2>German Subtitles: SubWhisper Pro and Alternatives</h2>
   <table>
     <thead><tr><th>Feature</th><th>VEED</th><th>Manual Translation</th><th class="pro-col">SubWhisper Pro</th></tr></thead>
     <tbody>
-      <tr><td>Price</td><td>$24/mo</td><td>$0.10–0.22/word</td><td class="pro-col">€9/mo</td></tr>
-      <tr><td>Compound Word Handling</td><td>Basic</td><td><span class="check">&#10003;</span></td><td class="pro-col"><span class="check">&#10003;</span> Morphological</td></tr>
-      <tr><td>Case Verification</td><td><span class="cross">&#10007;</span></td><td><span class="check">&#10003;</span></td><td class="pro-col"><span class="check">&#10003;</span></td></tr>
-      <tr><td>DACH Variants</td><td>Generic</td><td><span class="check">&#10003;</span> Native</td><td class="pro-col"><span class="check">&#10003;</span> Multi-region</td></tr>
-      <tr><td>Turnaround Time</td><td>Minutes</td><td>Days</td><td class="pro-col">Minutes</td></tr>
-      <tr><td>ASS Export</td><td><span class="cross">&#10007;</span></td><td>N/A</td><td class="pro-col"><span class="check">&#10003;</span></td></tr>
+      <tr><td>Price</td><td>See VEED's pricing page</td><td>Varies by translator</td><td class="pro-col">€9 per 30-day pack</td></tr>
+      <tr><td>Compound words</td><td>Not verified</td><td><span class="check">&#10003;</span></td><td class="pro-col"><span class="check">&#10003;</span> Depends on the engine; review in the editor</td></tr>
+      <tr><td>Cases</td><td><span class="cross">&#10007;</span> Not verified</td><td><span class="check">&#10003;</span></td><td class="pro-col"><span class="check">&#10003;</span> Depends on the engine; review in the editor</td></tr>
+      <tr><td>DACH Variants</td><td>Not verified</td><td><span class="check">&#10003;</span> Native</td><td class="pro-col"><span class="check">&#10003;</span> Depends on the engine; review in the editor</td></tr>
+      <tr><td>Turnaround Time</td><td>See site</td><td>Days</td><td class="pro-col">Minutes, depending on engine and connection</td></tr>
+      <tr><td>ASS Export</td><td><span class="cross">&#10007;</span> Not verified</td><td>N/A</td><td class="pro-col"><span class="check">&#10003;</span></td></tr>
     </tbody>
   </table>
 </section>
@@ -176,30 +176,30 @@ footer a{color:var(--accent);text-decoration:none}
   <div class="faq-list">
     <div class="faq-item">
       <div class="faq-question">What is German captioning and how does it differ from subtitling?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">German captioning includes the spoken dialogue plus non-speech information (sound effects, music cues, speaker identification) and is primarily used for accessibility. German subtitling typically contains only the spoken dialogue and is used for translation or comprehension support. SubWhisper Pro produces both — generate german captions for accessibility-compliant video, or subtitles for international audiences with the same AI engine.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">German captioning includes the spoken dialogue plus non-speech information (sound effects, music cues) and is primarily used for accessibility. German subtitling typically contains only the spoken dialogue and is used for translation or comprehension support. SubWhisper Pro transcribes speech; it does not detect speakers or label sound effects, so add those by hand in the editor if you need captions for accessibility.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">Can SubWhisper Pro translate German subtitles to other languages?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">Yes. Transcribe German audio and translate the subtitles into 75+ supported languages. The multi-pass engine reconstructs German's complex sentence structures into natural target-language word order, rather than producing awkward literal translations.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">Yes. Transcribe German audio, then translate the subtitles into one target language at a time, among 73 including English, Spanish, German, Japanese, Arabic and more. For another language, relaunch the translation. The multi-pass engine refines its own output; review the result before publishing.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">How accurate is AI German subtitle translation?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">SubWhisper Pro's multi-pass approach handles German's compound words, separable verbs, and four-case system with a dedicated verification pass. This catches the systematic errors that make single-pass German translation unreliable for professional use.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">We do not publish accuracy figures: results depend on the recording and the language pair. Multi-pass translation refines its own output, and the editor lets you correct the result before exporting. The free trial (10 minutes of audio, no card needed) lets you judge on your own file.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">What subtitle formats are available for German export?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">Export in SRT, VTT, ASS, TXT, and JSON. All formats properly encode German special characters including umlauts (ae, oe, ue) and eszett (ss). SRT is compatible with YouTube, Premiere Pro, and all major editing software.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">SRT, VTT, ASS (fixed style), plain TXT, and JSON. SRT is the most widely used format for YouTube, Premiere Pro, and DaVinci Resolve. SubWhisper Pro does not burn subtitles into the video; it gives you an ffmpeg command to copy if you have ffmpeg.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">How much does the German subtitle generator cost?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">€9/month with a 14-day free trial. Card required, nothing charged before day 14. Professional German translation ranges from $0.10–0.22 per word — a 10-minute video script could cost $80–200 to translate. SubWhisper Pro offers unlimited use at a flat rate.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">€9 for a 30-day pack, no renewal, up to 15 hours of transcription per calendar month, after a free trial of 10 minutes of audio with no card needed. A call counts against the quota only when the engine succeeds.</div></div>
     </div>
   </div>
 </section>
 
 <section class="final-cta">
   <h2>Start Generating German Subtitles Today</h2>
-  <p>14-day free trial. Card required, nothing charged before day 14.</p>
+  <p>10 free minutes of audio, no card needed. Then €9 for a 30-day pack, no renewal.</p>
   <a href="https://buy.polar.sh/polar_cl_ISvNmYqnooCwY9eHqcqILy5lboRnmKLvhUm7o36nucw" class="cta">Start Free Trial</a>
 </section>
 

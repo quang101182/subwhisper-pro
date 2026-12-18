@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chinese Subtitle Generator & Captioning Tool — AI-Powered | SubWhisper Pro</title>
-<meta name="description" content="Generate accurate Chinese subtitles and captions from any video. AI-powered transcription with Simplified and Traditional Chinese support, tone-aware translation, and proper character segmentation.">
+<meta name="description" content="Generate Chinese subtitles from any video or audio with SubWhisper Pro: AI transcription (Whisper by default), multi-pass translation into 73 languages, SRT/VTT/TXT/ASS/JSON export, no watermark.">
 <meta property="og:title" content="Chinese Subtitle Generator & Captioning — AI-Powered | SubWhisper Pro">
-<meta property="og:description" content="Generate Chinese subtitles with Simplified/Traditional support and tone-aware multi-pass AI translation.">
+<meta property="og:description" content="Generate Chinese subtitles from any video: AI transcription, multi-pass translation, no watermark.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://sub-whisper.com/og-chinese-subtitle-generator.png">
 <meta property="og:url" content="https://sub-whisper.com/tools/chinese-subtitle-generator.html">
@@ -17,7 +17,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "SubWhisper Pro — Chinese Subtitle Generator",
-  "description": "AI-powered Chinese subtitle generator with Simplified/Traditional support and CJK-optimized rendering.",
+  "description": "Chinese subtitle generator: transcribe audio with an AI engine and translate subtitles to and from Chinese with multi-pass AI translation.",
   "url": "https://sub-whisper.com/tools/chinese-subtitle-generator.html",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Web",
@@ -26,10 +26,10 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "Can SubWhisper Pro translate Chinese subtitles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. SubWhisper Pro transcribes Mandarin and Cantonese audio and translates between Chinese and 75+ languages. It supports both Simplified Chinese (mainland) and Traditional Chinese (Taiwan, Hong Kong)."}},
-    {"@type": "Question", "name": "How accurate is AI Chinese subtitle translation?", "acceptedAnswer": {"@type": "Answer", "text": "SubWhisper Pro's multi-pass engine handles Chinese tonal ambiguity, measure words, and the lack of word spacing with dedicated verification, producing significantly more accurate results than single-pass tools."}},
-    {"@type": "Question", "name": "What subtitle formats can I export?", "acceptedAnswer": {"@type": "Answer", "text": "Export Chinese subtitles in SRT, VTT, ASS, TXT, and JSON. ASS format supports CJK font specifications and vertical text layout."}},
-    {"@type": "Question", "name": "How much does the Chinese subtitle generator cost?", "acceptedAnswer": {"@type": "Answer", "text": "€9/month with a 14-day free trial. Card required, nothing charged before day 14. Cancel anytime."}}
+    {"@type": "Question", "name": "Can SubWhisper Pro translate Chinese subtitles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. SubWhisper Pro transcribes Chinese audio with an AI engine (Whisper via Groq by default, or MAI-Transcribe-2) and translates subtitles between Chinese and 73 other languages, one target language at a time, with multi-pass AI translation."}},
+    {"@type": "Question", "name": "How accurate is AI Chinese subtitle translation?", "acceptedAnswer": {"@type": "Answer", "text": "We do not publish accuracy figures: results depend on the recording and the language pair. Multi-pass translation refines its own output, and the editor lets you correct the result before exporting. The free trial (10 minutes of audio, no card needed) lets you judge on your own file."}},
+    {"@type": "Question", "name": "What subtitle formats can I export?", "acceptedAnswer": {"@type": "Answer", "text": "You can export Chinese subtitles in SRT, VTT, TXT, ASS (fixed style) and JSON. SubWhisper Pro does not burn subtitles into the video; it gives you an ffmpeg command to copy if you have ffmpeg."}},
+    {"@type": "Question", "name": "How much does the Chinese subtitle generator cost?", "acceptedAnswer": {"@type": "Answer", "text": "SubWhisper Pro costs €9 for a 30-day pack with no renewal, up to 15 hours of transcription per calendar month, after a free trial of 10 minutes of audio with no card needed. A call counts against the quota only when the engine succeeds."}}
   ]
 },{
   "@context": "https://schema.org",
@@ -118,55 +118,55 @@ footer a{color:var(--accent);text-decoration:none}
 
 <section class="hero">
   <h1><em>Chinese Subtitle Generator</em> & Captioning Tool — AI-Powered Transcription & Translation</h1>
-  <p>Generate professional Chinese subtitles with support for both Simplified and Traditional characters. SubWhisper Pro's multi-pass AI navigates the tonal complexity of Mandarin, the character density of written Chinese, and the cultural nuances that make Chinese one of the most demanding languages for subtitle automation.</p>
-  <a href="https://buy.polar.sh/polar_cl_ISvNmYqnooCwY9eHqcqILy5lboRnmKLvhUm7o36nucw" class="cta">Generate Chinese Subtitles Free</a>
-  <span class="price-tag">14 days free — then €9/mo</span>
+  <p>Generate Chinese subtitles from any video or audio file. SubWhisper Pro transcribes with an AI engine (Whisper by default, or MAI-Transcribe-2) and translates subtitles with multi-pass AI, one target language at a time, into 73 languages including Chinese. Review and edit the result, then export with no watermark.</p>
+  <a href="https://buy.polar.sh/polar_cl_ISvNmYqnooCwY9eHqcqILy5lboRnmKLvhUm7o36nucw" class="cta">Try SubWhisper Pro Free</a>
+  <span class="price-tag">10 free minutes — then €9 per 30-day pack</span>
 </section>
 
 <section class="how">
   <h2>How It Works</h2>
   <div class="steps">
-    <div class="step"><div class="step-num">1</div><h4>Drop Your File</h4><p>MP4, MKV, MOV, MP3, WAV — up to 5 GB</p></div>
+    <div class="step"><div class="step-num">1</div><h4>Drop Your File</h4><p>Video or audio file; the audio track is extracted in your browser</p></div>
     <div class="step"><div class="step-num">2</div><h4>Select Chinese</h4><p>Choose Simplified or Traditional Chinese</p></div>
-    <div class="step"><div class="step-num">3</div><h4>Download SRT</h4><p>AI transcribes, translates, and cleans up automatically</p></div>
+    <div class="step"><div class="step-num">3</div><h4>Download SRT</h4><p>Transcribe, review and edit, translate, export SRT and more</p></div>
   </div>
 </section>
 
 <section class="content">
-  <h2>Why SubWhisper Pro for Chinese Subtitles?</h2>
-  <p>Chinese is the most spoken language on the planet with over 1.1 billion Mandarin speakers alone, plus approximately 85 million Cantonese speakers. China's internet population exceeds 1 billion users, and Chinese-language video platforms (Bilibili, Douyin, Youku) collectively serve billions of daily video views. For international creators, adding Chinese subtitles opens the door to the world's largest single-language audience. For Chinese creators going global, translating Chinese subtitles into English and other languages is equally critical.</p>
+  <h2>Chinese Subtitles: What to Know</h2>
+  <p>Chinese has more than a billion Mandarin speakers, plus tens of millions of Cantonese speakers. For international creators, Chinese subtitles open the door to a very large audience; for Chinese creators going global, translating Chinese subtitles into English and other languages matters just as much.</p>
 
   <h3>Simplified vs Traditional Characters</h3>
-  <p>Written Chinese exists in two major character sets: Simplified Chinese (used in mainland China, Singapore, and Malaysia) and Traditional Chinese (used in Taiwan, Hong Kong, and Macau). These are not interchangeable — using Simplified characters for a Taiwanese audience or Traditional characters for a mainland Chinese audience signals a lack of localization care. SubWhisper Pro lets you choose your target character set and maintains consistency throughout the subtitle file, including in edge cases where characters have different meanings across the two systems.</p>
+  <p>Written Chinese exists in two major character sets: Simplified Chinese (used in mainland China, Singapore, and Malaysia) and Traditional Chinese (used in Taiwan, Hong Kong, and Macau). These are not interchangeable: using Simplified characters for a Taiwanese audience signals a lack of localization care. Check which set the engine produces and convert if needed before publishing.</p>
 
   <h3>No Spaces, Maximum Density</h3>
-  <p>Like Japanese, written Chinese does not use spaces between words. But Chinese goes further — a single character can be a complete word, and most words are only one or two characters. This extreme density means a Chinese subtitle line contains far more information per character than a European language subtitle. Line-break placement is critical: splitting between a two-character word makes it unreadable. SubWhisper Pro's segmentation engine uses word-boundary detection to place line breaks at natural reading points, maintaining readability at standard subtitle display speeds.</p>
+  <p>Written Chinese does not use spaces between words, and a single character can be a complete word. Line-break placement is critical: splitting a two-character word makes it unreadable. Review the blocks in the editor and split them where a reader would pause.</p>
 
   <h3>Tonal Ambiguity in Transcription</h3>
-  <p>Mandarin's four tones (plus the neutral tone) create massive homophone overlap. The syllable "shi" can mean "to be," "ten," "stone," "time," "to eat," or dozens of other things depending on tone and context. When Whisper transcribes Mandarin audio, it must select the correct character from sometimes dozens of tonal homophones. SubWhisper Pro's multi-pass verification checks character choices against sentence context, catching homophone errors that single-pass tools produce at high rates.</p>
+  <p>Mandarin's tones create massive homophone overlap: the syllable "shi" can mean many different things depending on tone and context. When Whisper transcribes Mandarin audio, it selects the character from dozens of tonal homophones. Review character choices against the context before publishing.</p>
 
   <h3>Features Built for Chinese Content</h3>
   <ul>
-    <li>Simplified and Traditional Chinese character set selection</li>
-    <li>Homophone disambiguation through contextual multi-pass verification</li>
-    <li>Word-boundary detection for natural subtitle line breaks</li>
-    <li>Measure word (classifier) accuracy in translations to Chinese</li>
-    <li>CJK font support in ASS export for proper character rendering</li>
-    <li>Translation between Chinese and 75+ languages</li>
+    <li>Transcription of Mandarin and Cantonese audio with the Whisper engine (via Groq) or MAI-Transcribe-2</li>
+    <li>Translation between Chinese and 73 languages, one target language at a time</li>
+    <li>Split subtitle blocks at word boundaries in the editor</li>
+    <li>AI cleanup and search and replace in the editor</li>
+    <li>Preview the subtitles on the video before exporting</li>
+    <li>Export in SRT, VTT, TXT, ASS (fixed style), and JSON (UTF-8)</li>
   </ul>
 </section>
 
 <section class="compare">
-  <h2>Chinese Subtitles: SubWhisper Pro vs Alternatives</h2>
+  <h2>Chinese Subtitles: SubWhisper Pro and Alternatives</h2>
   <table>
     <thead><tr><th>Feature</th><th>VEED</th><th>Manual Translation</th><th class="pro-col">SubWhisper Pro</th></tr></thead>
     <tbody>
-      <tr><td>Price</td><td>$24/mo</td><td>$0.12–0.28/word</td><td class="pro-col">€9/mo</td></tr>
-      <tr><td>Simplified/Traditional</td><td>Auto only</td><td><span class="check">&#10003;</span></td><td class="pro-col"><span class="check">&#10003;</span> User choice</td></tr>
-      <tr><td>Homophone Verification</td><td><span class="cross">&#10007;</span></td><td><span class="check">&#10003;</span></td><td class="pro-col"><span class="check">&#10003;</span> Multi-pass</td></tr>
-      <tr><td>Line Break Quality</td><td>Basic</td><td><span class="check">&#10003;</span></td><td class="pro-col"><span class="check">&#10003;</span> Word-boundary</td></tr>
-      <tr><td>Turnaround Time</td><td>Minutes</td><td>Days</td><td class="pro-col">Minutes</td></tr>
-      <tr><td>ASS/CJK Export</td><td><span class="cross">&#10007;</span></td><td>N/A</td><td class="pro-col"><span class="check">&#10003;</span></td></tr>
+      <tr><td>Price</td><td>See VEED's pricing page</td><td>Varies by translator</td><td class="pro-col">€9 per 30-day pack</td></tr>
+      <tr><td>Simplified/Traditional</td><td>Not verified</td><td><span class="check">&#10003;</span></td><td class="pro-col"><span class="check">&#10003;</span> Depends on the engine; review in the editor</td></tr>
+      <tr><td>Homophones</td><td><span class="cross">&#10007;</span> Not verified</td><td><span class="check">&#10003;</span></td><td class="pro-col"><span class="check">&#10003;</span> Depends on the engine; review in the editor</td></tr>
+      <tr><td>Line breaks</td><td>Not verified</td><td><span class="check">&#10003;</span></td><td class="pro-col"><span class="check">&#10003;</span> Depends on the engine; review in the editor</td></tr>
+      <tr><td>Turnaround Time</td><td>See site</td><td>Days</td><td class="pro-col">Minutes, depending on engine and connection</td></tr>
+      <tr><td>ASS Export</td><td><span class="cross">&#10007;</span> Not verified</td><td>N/A</td><td class="pro-col"><span class="check">&#10003;</span></td></tr>
     </tbody>
   </table>
 </section>
@@ -176,30 +176,30 @@ footer a{color:var(--accent);text-decoration:none}
   <div class="faq-list">
     <div class="faq-item">
       <div class="faq-question">What is Chinese captioning and how does it differ from subtitling?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">Chinese captioning includes the spoken dialogue plus non-speech information (sound effects, music cues, speaker identification) and is primarily used for accessibility. Chinese subtitling typically contains only the spoken dialogue and is used for translation or comprehension support. SubWhisper Pro produces both — generate chinese captions for accessibility-compliant video, or subtitles for international audiences with the same AI engine.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">Chinese captioning includes the spoken dialogue plus non-speech information (sound effects, music cues) and is primarily used for accessibility. Chinese subtitling typically contains only the spoken dialogue and is used for translation or comprehension support. SubWhisper Pro transcribes speech; it does not detect speakers or label sound effects, so add those by hand in the editor if you need captions for accessibility.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">Can SubWhisper Pro translate Chinese subtitles to English?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">Yes. Transcribe Mandarin or Cantonese audio and translate to English or any of 75+ languages. The multi-pass engine handles the radical structural differences between Chinese (topic-comment structure, no conjugation) and English (subject-verb-object, tense system), producing natural translations.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">Yes. Transcribe Chinese audio, then translate the subtitles into one target language at a time, among 73 including English, Spanish, German, Japanese, Arabic and more. For another language, relaunch the translation. The multi-pass engine refines its own output; review the result before publishing.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">How accurate is AI Chinese subtitle translation?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">Chinese is among the most challenging languages for AI due to tonal homophone ambiguity, character density, and the lack of word spacing. SubWhisper Pro's multi-pass approach specifically targets these issues with a verification pass that checks character selection, measure word usage, and sentence-level coherence.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">We do not publish accuracy figures: results depend on the recording and the language pair. Multi-pass translation refines its own output, and the editor lets you correct the result before exporting. The free trial (10 minutes of audio, no card needed) lets you judge on your own file.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">What subtitle formats are available for Chinese export?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">Export in SRT, VTT, ASS, TXT, and JSON. ASS format is especially valuable for Chinese subtitles as it supports CJK font specification, ensuring characters render with proper stroke detail rather than falling back to system fonts.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">SRT, VTT, ASS (fixed style), plain TXT, and JSON. SRT is the most widely used format for YouTube, Premiere Pro, and DaVinci Resolve. SubWhisper Pro does not burn subtitles into the video; it gives you an ffmpeg command to copy if you have ffmpeg.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">How much does the Chinese subtitle generator cost?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">€9/month with a 14-day free trial. Card required, nothing charged before day 14. Reaching 1.1 billion Mandarin speakers with quality subtitles at €9/month represents extraordinary value — professional Chinese translation costs $0.12–0.28 per character.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">€9 for a 30-day pack, no renewal, up to 15 hours of transcription per calendar month, after a free trial of 10 minutes of audio with no card needed. A call counts against the quota only when the engine succeeds.</div></div>
     </div>
   </div>
 </section>
 
 <section class="final-cta">
   <h2>Start Generating Chinese Subtitles Today</h2>
-  <p>14-day free trial. Card required, nothing charged before day 14.</p>
+  <p>10 free minutes of audio, no card needed. Then €9 for a 30-day pack, no renewal.</p>
   <a href="https://buy.polar.sh/polar_cl_ISvNmYqnooCwY9eHqcqILy5lboRnmKLvhUm7o36nucw" class="cta">Start Free Trial</a>
 </section>
 

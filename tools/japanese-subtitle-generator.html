@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Japanese Subtitle Generator & Captioning Tool — AI-Powered | SubWhisper Pro</title>
-<meta name="description" content="AI Japanese subtitle generator and captioning tool. Auto-generate accurate Japanese captions with proper kanji, hiragana, and katakana. Multi-pass translation for natural Japanese subtitling.">
+<meta name="description" content="Generate Japanese subtitles from any video or audio with SubWhisper Pro: AI transcription (Whisper by default), multi-pass translation into 73 languages, SRT/VTT/TXT/ASS/JSON export, no watermark.">
 <meta property="og:title" content="Japanese Subtitle Generator & Captioning — AI-Powered | SubWhisper Pro">
-<meta property="og:description" content="AI Japanese subtitle generator and captioning tool with proper kanji, hiragana, and katakana. Multi-pass for natural results.">
+<meta property="og:description" content="Generate Japanese subtitles from any video: AI transcription, multi-pass translation, no watermark.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://sub-whisper.com/og-japanese-subtitle-generator.png">
 <meta property="og:url" content="https://sub-whisper.com/tools/japanese-subtitle-generator.html">
@@ -17,7 +17,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "SubWhisper Pro — Japanese Subtitle Generator",
-  "description": "AI-powered Japanese subtitle generator with proper handling of kanji, hiragana, katakana, and honorific systems.",
+  "description": "Japanese subtitle generator: transcribe audio with an AI engine and translate subtitles to and from Japanese with multi-pass AI translation.",
   "url": "https://sub-whisper.com/tools/japanese-subtitle-generator.html",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Web",
@@ -26,10 +26,10 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "Can SubWhisper Pro translate Japanese subtitles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. SubWhisper Pro transcribes Japanese audio with proper kanji/kana output and translates between Japanese and 75+ languages using multi-pass AI that respects honorific levels and sentence-final particles."}},
-    {"@type": "Question", "name": "How accurate is AI Japanese subtitle translation?", "acceptedAnswer": {"@type": "Answer", "text": "SubWhisper Pro's multi-pass engine handles the unique challenges of Japanese — word boundaries without spaces, three writing systems, and context-dependent politeness levels — achieving significantly better results than single-pass tools."}},
-    {"@type": "Question", "name": "What subtitle formats can I export?", "acceptedAnswer": {"@type": "Answer", "text": "Export Japanese subtitles in SRT, VTT, ASS, TXT, and JSON. ASS format supports CJK font specifications for proper rendering."}},
-    {"@type": "Question", "name": "How much does the Japanese subtitle generator cost?", "acceptedAnswer": {"@type": "Answer", "text": "€9/month with a 14-day free trial. Card required, nothing charged before day 14. Cancel anytime."}}
+    {"@type": "Question", "name": "Can SubWhisper Pro translate Japanese subtitles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. SubWhisper Pro transcribes Japanese audio with an AI engine (Whisper via Groq by default, or MAI-Transcribe-2) and translates subtitles between Japanese and 73 other languages, one target language at a time, with multi-pass AI translation."}},
+    {"@type": "Question", "name": "How accurate is AI Japanese subtitle translation?", "acceptedAnswer": {"@type": "Answer", "text": "We do not publish accuracy figures: results depend on the recording and the language pair. Multi-pass translation refines its own output, and the editor lets you correct the result before exporting. The free trial (10 minutes of audio, no card needed) lets you judge on your own file."}},
+    {"@type": "Question", "name": "What subtitle formats can I export?", "acceptedAnswer": {"@type": "Answer", "text": "You can export Japanese subtitles in SRT, VTT, TXT, ASS (fixed style) and JSON. SubWhisper Pro does not burn subtitles into the video; it gives you an ffmpeg command to copy if you have ffmpeg."}},
+    {"@type": "Question", "name": "How much does the Japanese subtitle generator cost?", "acceptedAnswer": {"@type": "Answer", "text": "SubWhisper Pro costs €9 for a 30-day pack with no renewal, up to 15 hours of transcription per calendar month, after a free trial of 10 minutes of audio with no card needed. A call counts against the quota only when the engine succeeds."}}
   ]
 },{
   "@context": "https://schema.org",
@@ -118,55 +118,55 @@ footer a{color:var(--accent);text-decoration:none}
 
 <section class="hero">
   <h1><em>Japanese Subtitle Generator</em> & Captioning Tool — AI-Powered Transcription & Translation</h1>
-  <p>Generate professional Japanese subtitles and captions with proper kanji, hiragana, and katakana output. SubWhisper Pro's multi-pass AI handles honorifics, sentence-final particles, and the three writing systems that make Japanese captioning one of the hardest automation problems to solve well.</p>
-  <a href="https://buy.polar.sh/polar_cl_ISvNmYqnooCwY9eHqcqILy5lboRnmKLvhUm7o36nucw" class="cta">Generate Japanese Subtitles Free</a>
-  <span class="price-tag">14 days free — then €9/mo</span>
+  <p>Generate Japanese subtitles from any video or audio file. SubWhisper Pro transcribes with an AI engine (Whisper by default, or MAI-Transcribe-2) and translates subtitles with multi-pass AI, one target language at a time, into 73 languages including Japanese. Review and edit the result, then export with no watermark.</p>
+  <a href="https://buy.polar.sh/polar_cl_ISvNmYqnooCwY9eHqcqILy5lboRnmKLvhUm7o36nucw" class="cta">Try SubWhisper Pro Free</a>
+  <span class="price-tag">10 free minutes — then €9 per 30-day pack</span>
 </section>
 
 <section class="how">
   <h2>How It Works</h2>
   <div class="steps">
-    <div class="step"><div class="step-num">1</div><h4>Drop Your File</h4><p>MP4, MKV, MOV, MP3, WAV — up to 5 GB</p></div>
+    <div class="step"><div class="step-num">1</div><h4>Drop Your File</h4><p>Video or audio file; the audio track is extracted in your browser</p></div>
     <div class="step"><div class="step-num">2</div><h4>Select Japanese</h4><p>Choose Japanese as source or target language</p></div>
-    <div class="step"><div class="step-num">3</div><h4>Download SRT</h4><p>AI transcribes, translates, and cleans up automatically</p></div>
+    <div class="step"><div class="step-num">3</div><h4>Download SRT</h4><p>Transcribe, review and edit, translate, export SRT and more</p></div>
   </div>
 </section>
 
 <section class="content">
-  <h2>Why SubWhisper Pro for Japanese Subtitles?</h2>
-  <p>Japanese is spoken by approximately 125 million people, primarily in Japan — the world's third-largest economy and a cultural powerhouse in anime, gaming, technology, and entertainment. Japan's content industry generates over $200 billion annually, and subtitling is the primary method for making this content accessible internationally. Whether you are subtitling anime, corporate presentations, or YouTube vlogs, Japanese demands specialized processing that generic tools cannot provide.</p>
+  <h2>Japanese Subtitles: What to Know</h2>
+  <p>Japanese is spoken by about 125 million people, primarily in Japan &mdash; a cultural powerhouse in anime, gaming, technology, and entertainment, where subtitling is a common way of making content accessible internationally. Whether you are subtitling anime, corporate presentations, or YouTube vlogs, Japanese demands careful review.</p>
 
   <h3>Three Writing Systems, One Challenge</h3>
-  <p>Japanese is unique among major languages in using three writing systems simultaneously: kanji (Chinese characters), hiragana (native syllabary), and katakana (used for foreign words). A single sentence can contain all three. Most subtitle generators produce output with incorrect kanji choices (homophone errors), missing katakana for loanwords, or unnatural hiragana distribution. SubWhisper Pro's multi-pass verification specifically checks character selection, ensuring the output matches native Japanese writing conventions.</p>
+  <p>Japanese uses three writing systems simultaneously: kanji, hiragana, and katakana. A single sentence can contain all three. Automatic transcription can produce incorrect kanji choices (homophone errors) or unnatural script distribution; review character selection in the editor before publishing.</p>
 
   <h3>Honorific Levels and Context</h3>
-  <p>Japanese has multiple politeness levels — casual (tameguchi), polite (teineigo), humble (kenjougo), and respectful (sonkeigo). Choosing the wrong level in subtitles changes the entire tone of a scene. A business meeting subtitled in casual Japanese reads as disrespectful; a casual conversation between friends in keigo sounds robotic. SubWhisper Pro's context-aware translation maintains consistent honorific levels within scenes, a distinction that single-pass tools regularly fumble.</p>
+  <p>Japanese has multiple politeness levels &mdash; casual (tameguchi), polite (teineigo), humble (kenjougo), and respectful (sonkeigo). Choosing the wrong level in subtitles changes the tone of a scene. SubWhisper Pro's multi-pass translation refines its own output, but check honorific consistency in the editor.</p>
 
   <h3>Word Boundaries and Segmentation</h3>
-  <p>Japanese does not use spaces between words, making subtitle segmentation a non-trivial problem. Where to break a line in Japanese subtitles affects readability significantly — breaking mid-word or mid-particle creates confusion. SubWhisper Pro uses morphological analysis to identify natural break points, producing subtitles that are comfortable to read at standard display speeds.</p>
+  <p>Japanese does not use spaces between words, making subtitle segmentation a non-trivial problem. Where to break a line affects readability: breaking mid-word or mid-particle creates confusion. Split blocks in the editor where a reader would pause.</p>
 
   <h3>Features Built for Japanese Content</h3>
   <ul>
-    <li>Proper kanji/hiragana/katakana output with homophone verification</li>
-    <li>Context-aware honorific level consistency</li>
-    <li>Morphological word boundary detection for natural line breaks</li>
-    <li>Translation between Japanese and 75+ languages</li>
-    <li>ASS export with CJK font support for hardcoded subtitles</li>
-    <li>Foreign word detection (wasei-eigo) with proper katakana rendering</li>
+    <li>Transcription of Japanese audio with the Whisper engine (via Groq) or MAI-Transcribe-2</li>
+    <li>Kanji, hiragana and katakana output in UTF-8; review homophones in the editor</li>
+    <li>Translation between Japanese and 73 languages, one target language at a time</li>
+    <li>Split subtitle blocks at natural break points in the editor</li>
+    <li>Preview the subtitles on the video before exporting</li>
+    <li>Export in SRT, VTT, TXT, ASS (fixed style), and JSON (UTF-8)</li>
   </ul>
 </section>
 
 <section class="compare">
-  <h2>Japanese Subtitles: SubWhisper Pro vs Alternatives</h2>
+  <h2>Japanese Subtitles: SubWhisper Pro and Alternatives</h2>
   <table>
     <thead><tr><th>Feature</th><th>VEED</th><th>Manual Translation</th><th class="pro-col">SubWhisper Pro</th></tr></thead>
     <tbody>
-      <tr><td>Price</td><td>$24/mo</td><td>$0.15–0.30/word</td><td class="pro-col">€9/mo</td></tr>
-      <tr><td>Writing System Handling</td><td>Basic</td><td><span class="check">&#10003;</span> Native</td><td class="pro-col"><span class="check">&#10003;</span> Multi-pass verified</td></tr>
-      <tr><td>Honorific Consistency</td><td><span class="cross">&#10007;</span></td><td><span class="check">&#10003;</span></td><td class="pro-col"><span class="check">&#10003;</span></td></tr>
-      <tr><td>Line Break Quality</td><td>Basic</td><td><span class="check">&#10003;</span></td><td class="pro-col"><span class="check">&#10003;</span> Morphological</td></tr>
-      <tr><td>Turnaround Time</td><td>Minutes</td><td>Days</td><td class="pro-col">Minutes</td></tr>
-      <tr><td>ASS/CJK Font Export</td><td><span class="cross">&#10007;</span></td><td>N/A</td><td class="pro-col"><span class="check">&#10003;</span></td></tr>
+      <tr><td>Price</td><td>See VEED's pricing page</td><td>Varies by translator</td><td class="pro-col">€9 per 30-day pack</td></tr>
+      <tr><td>Writing systems</td><td>Not verified</td><td><span class="check">&#10003;</span> Native</td><td class="pro-col"><span class="check">&#10003;</span> Depends on the engine; review in the editor</td></tr>
+      <tr><td>Honorifics</td><td><span class="cross">&#10007;</span> Not verified</td><td><span class="check">&#10003;</span></td><td class="pro-col"><span class="check">&#10003;</span> Depends on the engine; review in the editor</td></tr>
+      <tr><td>Line breaks</td><td>Not verified</td><td><span class="check">&#10003;</span></td><td class="pro-col"><span class="check">&#10003;</span> Depends on the engine; review in the editor</td></tr>
+      <tr><td>Turnaround Time</td><td>See site</td><td>Days</td><td class="pro-col">Minutes, depending on engine and connection</td></tr>
+      <tr><td>ASS Export</td><td><span class="cross">&#10007;</span> Not verified</td><td>N/A</td><td class="pro-col"><span class="check">&#10003;</span></td></tr>
     </tbody>
   </table>
 </section>
@@ -176,30 +176,30 @@ footer a{color:var(--accent);text-decoration:none}
   <div class="faq-list">
     <div class="faq-item">
       <div class="faq-question">What is Japanese captioning and how does it differ from subtitling?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">Japanese captioning includes the spoken dialogue plus non-speech information (sound effects, music cues, speaker identification) and is primarily used for accessibility. Japanese subtitling typically contains only the spoken dialogue and is used for translation or comprehension support. SubWhisper Pro produces both — generate captions for accessibility-compliant Japanese video, or subtitles for international audiences. The same engine handles kanji, hiragana, and katakana correctly in either output.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">Japanese captioning includes the spoken dialogue plus non-speech information (sound effects, music cues) and is primarily used for accessibility. Japanese subtitling typically contains only the spoken dialogue and is used for translation or comprehension support. SubWhisper Pro transcribes speech; it does not detect speakers or label sound effects, so add those by hand in the editor if you need captions for accessibility.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">Can SubWhisper Pro translate Japanese subtitles to English?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">Yes. SubWhisper Pro can transcribe Japanese audio and translate the resulting subtitles into English or any of 75+ supported languages. The multi-pass engine handles the significant structural differences between Japanese (SOV word order) and English (SVO), producing natural-sounding translations.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">Yes. Transcribe Japanese audio, then translate the subtitles into one target language at a time, among 73 including English, Spanish, German, Japanese, Arabic and more. For another language, relaunch the translation. The multi-pass engine refines its own output; review the result before publishing.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">How accurate is AI Japanese subtitle translation?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">Japanese is one of the most challenging languages for AI translation due to its context-dependent grammar, three writing systems, and honorific complexity. SubWhisper Pro's multi-pass approach significantly outperforms single-pass tools by verifying kanji selection, honorific consistency, and natural sentence flow in a dedicated quality-check pass.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">We do not publish accuracy figures: results depend on the recording and the language pair. Multi-pass translation refines its own output, and the editor lets you correct the result before exporting. The free trial (10 minutes of audio, no card needed) lets you judge on your own file.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">What subtitle formats are available for Japanese export?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">Export in SRT, VTT, ASS, TXT, and JSON. ASS format is particularly useful for Japanese as it supports CJK font specifications, vertical text layout, and ruby text (furigana) annotations through styling tags.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">SRT, VTT, ASS (fixed style), plain TXT, and JSON. SRT is the most widely used format for YouTube, Premiere Pro, and DaVinci Resolve. SubWhisper Pro does not burn subtitles into the video; it gives you an ffmpeg command to copy if you have ffmpeg.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">How much does the Japanese subtitle generator cost?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">€9/month with a 14-day free trial. Card required, nothing charged before day 14. Professional Japanese translation typically costs $0.15–0.30 per word — a single 10-minute video could cost $50–150 to translate manually. SubWhisper Pro handles unlimited videos for a flat monthly fee.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">€9 for a 30-day pack, no renewal, up to 15 hours of transcription per calendar month, after a free trial of 10 minutes of audio with no card needed. A call counts against the quota only when the engine succeeds.</div></div>
     </div>
   </div>
 </section>
 
 <section class="final-cta">
   <h2>Start Generating Japanese Subtitles Today</h2>
-  <p>14-day free trial. Card required, nothing charged before day 14.</p>
+  <p>10 free minutes of audio, no card needed. Then €9 for a 30-day pack, no renewal.</p>
   <a href="https://buy.polar.sh/polar_cl_ISvNmYqnooCwY9eHqcqILy5lboRnmKLvhUm7o36nucw" class="cta">Start Free Trial</a>
 </section>
 

@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Korean Subtitle Generator & Captioning Tool — AI-Powered | SubWhisper Pro</title>
-<meta name="description" content="Generate accurate Korean subtitles and captions from any video. AI-powered transcription with Hangul optimization, speech level handling, and multi-pass translation for K-content creators.">
+<meta name="description" content="Generate Korean subtitles from any video or audio with SubWhisper Pro: AI transcription (Whisper by default), multi-pass translation into 73 languages, SRT/VTT/TXT/ASS/JSON export, no watermark.">
 <meta property="og:title" content="Korean Subtitle Generator & Captioning — AI-Powered | SubWhisper Pro">
-<meta property="og:description" content="Generate Korean subtitles with Hangul optimization and speech level handling. Multi-pass AI for K-content.">
+<meta property="og:description" content="Generate Korean subtitles from any video: AI transcription, multi-pass translation, no watermark.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://sub-whisper.com/og-korean-subtitle-generator.png">
 <meta property="og:url" content="https://sub-whisper.com/tools/korean-subtitle-generator.html">
@@ -17,7 +17,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "SubWhisper Pro — Korean Subtitle Generator",
-  "description": "AI-powered Korean subtitle generator with Hangul optimization, speech level verification, and K-content support.",
+  "description": "Korean subtitle generator: transcribe audio with an AI engine and translate subtitles to and from Korean with multi-pass AI translation.",
   "url": "https://sub-whisper.com/tools/korean-subtitle-generator.html",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Web",
@@ -26,10 +26,10 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "Can SubWhisper Pro translate Korean subtitles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. SubWhisper Pro transcribes Korean audio and translates between Korean and 75+ languages. It handles speech levels (jondaenmal/banmal), Konglish terms, and agglutinative verb forms that single-pass tools struggle with."}},
-    {"@type": "Question", "name": "How accurate is AI Korean subtitle translation?", "acceptedAnswer": {"@type": "Answer", "text": "SubWhisper Pro's multi-pass engine verifies speech level consistency, particle usage, and SOV word order restructuring, achieving significantly better results than single-pass Korean translation."}},
-    {"@type": "Question", "name": "What subtitle formats can I export?", "acceptedAnswer": {"@type": "Answer", "text": "Export Korean subtitles in SRT, VTT, ASS, TXT, and JSON. ASS supports CJK/Hangul font specifications."}},
-    {"@type": "Question", "name": "How much does the Korean subtitle generator cost?", "acceptedAnswer": {"@type": "Answer", "text": "€9/month with a 14-day free trial. Card required, nothing charged before day 14. Cancel anytime."}}
+    {"@type": "Question", "name": "Can SubWhisper Pro translate Korean subtitles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. SubWhisper Pro transcribes Korean audio with an AI engine (Whisper via Groq by default, or MAI-Transcribe-2) and translates subtitles between Korean and 73 other languages, one target language at a time, with multi-pass AI translation."}},
+    {"@type": "Question", "name": "How accurate is AI Korean subtitle translation?", "acceptedAnswer": {"@type": "Answer", "text": "We do not publish accuracy figures: results depend on the recording and the language pair. Multi-pass translation refines its own output, and the editor lets you correct the result before exporting. The free trial (10 minutes of audio, no card needed) lets you judge on your own file."}},
+    {"@type": "Question", "name": "What subtitle formats can I export?", "acceptedAnswer": {"@type": "Answer", "text": "You can export Korean subtitles in SRT, VTT, TXT, ASS (fixed style) and JSON. SubWhisper Pro does not burn subtitles into the video; it gives you an ffmpeg command to copy if you have ffmpeg."}},
+    {"@type": "Question", "name": "How much does the Korean subtitle generator cost?", "acceptedAnswer": {"@type": "Answer", "text": "SubWhisper Pro costs €9 for a 30-day pack with no renewal, up to 15 hours of transcription per calendar month, after a free trial of 10 minutes of audio with no card needed. A call counts against the quota only when the engine succeeds."}}
   ]
 },{
   "@context": "https://schema.org",
@@ -118,55 +118,55 @@ footer a{color:var(--accent);text-decoration:none}
 
 <section class="hero">
   <h1><em>Korean Subtitle Generator</em> & Captioning Tool — AI-Powered Transcription & Translation</h1>
-  <p>Generate professional Korean subtitles optimized for Hangul readability. SubWhisper Pro's multi-pass AI handles the speech levels, agglutinative grammar, and Konglish terms that make Korean subtitling uniquely challenging — perfect for K-drama, K-pop, and Korean content creators going global.</p>
-  <a href="https://buy.polar.sh/polar_cl_ISvNmYqnooCwY9eHqcqILy5lboRnmKLvhUm7o36nucw" class="cta">Generate Korean Subtitles Free</a>
-  <span class="price-tag">14 days free — then €9/mo</span>
+  <p>Generate Korean subtitles from any video or audio file. SubWhisper Pro transcribes with an AI engine (Whisper by default, or MAI-Transcribe-2) and translates subtitles with multi-pass AI, one target language at a time, into 73 languages including Korean. Review and edit the result, then export with no watermark.</p>
+  <a href="https://buy.polar.sh/polar_cl_ISvNmYqnooCwY9eHqcqILy5lboRnmKLvhUm7o36nucw" class="cta">Try SubWhisper Pro Free</a>
+  <span class="price-tag">10 free minutes — then €9 per 30-day pack</span>
 </section>
 
 <section class="how">
   <h2>How It Works</h2>
   <div class="steps">
-    <div class="step"><div class="step-num">1</div><h4>Drop Your File</h4><p>MP4, MKV, MOV, MP3, WAV — up to 5 GB</p></div>
+    <div class="step"><div class="step-num">1</div><h4>Drop Your File</h4><p>Video or audio file; the audio track is extracted in your browser</p></div>
     <div class="step"><div class="step-num">2</div><h4>Select Korean</h4><p>Choose Korean as source or target language</p></div>
-    <div class="step"><div class="step-num">3</div><h4>Download SRT</h4><p>AI transcribes, translates, and cleans up automatically</p></div>
+    <div class="step"><div class="step-num">3</div><h4>Download SRT</h4><p>Transcribe, review and edit, translate, export SRT and more</p></div>
   </div>
 </section>
 
 <section class="content">
-  <h2>Why SubWhisper Pro for Korean Subtitles?</h2>
-  <p>Korean is spoken by approximately 80 million people, primarily in South Korea and North Korea. But the global influence of Korean content far exceeds these numbers. The Korean Wave (Hallyu) has made K-drama, K-pop, Korean cinema, and Korean gaming content globally dominant. Netflix reported that Korean-language titles consistently rank among their most-watched content worldwide. Squid Game, Parasite, BTS, and BLACKPINK have demonstrated that Korean content has universal appeal — but only when properly subtitled. The demand for quality Korean subtitles has never been higher.</p>
+  <h2>Korean Subtitles: What to Know</h2>
+  <p>Korean is spoken by roughly 80 million people, primarily in South Korea and North Korea, and the global reach of Korean content &mdash; K-drama, K-pop, cinema, gaming &mdash; has made quality Korean subtitles matter to creators and viewers alike.</p>
 
   <h3>Speech Levels — The Soul of Korean Communication</h3>
-  <p>Korean has seven distinct speech levels, though four are commonly used in modern media: formal polite (hapsyo-che), informal polite (haeyo-che), informal casual (hae-che), and plain (haera-che). The choice of speech level communicates the relationship between speakers — age, social status, intimacy — and getting it wrong in subtitles fundamentally misrepresents character dynamics. A K-drama scene where a junior employee addresses their boss in banmal (casual speech) instead of jondaenmal (formal speech) would confuse Korean viewers. SubWhisper Pro's multi-pass verification maintains consistent speech levels within dialogue contexts.</p>
+  <p>Korean has several speech levels, four of them commonly used in modern media: formal polite (hapsyo-che), informal polite (haeyo-che), informal casual (hae-che), and plain (haera-che). The choice communicates the relationship between speakers, and getting it wrong in subtitles misrepresents character dynamics. Check speech-level consistency in the editor before publishing.</p>
 
   <h3>Agglutinative Grammar</h3>
-  <p>Korean is agglutinative — meaning grammatical information is conveyed by stacking suffixes onto verb stems. A single Korean verb form like "haebolkkayo" packs in the meaning "shall we try doing it?" through multiple morphological layers. When translating into Korean, correctly constructing these agglutinated forms requires understanding the intent, politeness level, and tense simultaneously. SubWhisper Pro's second pass verifies that verb endings match the appropriate speech level and tense context, producing Korean that sounds natural rather than machine-generated.</p>
+  <p>Korean is agglutinative: grammatical information is conveyed by stacking suffixes onto verb stems. A single verb form like "haebolkkayo" packs in "shall we try doing it?" When translating into Korean, correctly constructing these forms requires understanding intent, politeness level, and tense at once. Review verb endings in the output.</p>
 
   <h3>Konglish and Loanwords</h3>
-  <p>Modern Korean extensively borrows from English, but "Konglish" terms often differ significantly from their English origins. "Handphone" means mobile phone, "skinship" means physical affection, "fighting" means encouragement. When translating English content into Korean subtitles, these Konglish adaptations should be used where natural rather than direct English transliterations. SubWhisper Pro's translation engine recognizes these patterns and applies appropriate Konglish terms where Korean audiences would expect them.</p>
+  <p>Modern Korean borrows extensively from English, but "Konglish" terms often differ from their origins: "handphone" means mobile phone, "fighting" means encouragement. When translating English content into Korean subtitles, review whether the terms used are the ones Korean audiences expect.</p>
 
   <h3>Features Built for Korean Content</h3>
   <ul>
-    <li>Speech level (jondaenmal/banmal) consistency verification</li>
-    <li>Agglutinative verb form accuracy in multi-pass mode</li>
-    <li>Konglish term adaptation for natural Korean output</li>
-    <li>Hangul-optimized line breaks for readability</li>
-    <li>CJK font support in ASS export for crisp Hangul rendering</li>
-    <li>Translation between Korean and 75+ languages</li>
+    <li>Transcription of Korean audio with the Whisper engine (via Groq) or MAI-Transcribe-2</li>
+    <li>Hangul output in UTF-8</li>
+    <li>Translation between Korean and 73 languages, one target language at a time</li>
+    <li>AI cleanup, search and replace, timing shift and block splitting in the editor</li>
+    <li>Preview the subtitles on the video before exporting</li>
+    <li>Export in SRT, VTT, TXT, ASS (fixed style), and JSON (UTF-8)</li>
   </ul>
 </section>
 
 <section class="compare">
-  <h2>Korean Subtitles: SubWhisper Pro vs Alternatives</h2>
+  <h2>Korean Subtitles: SubWhisper Pro and Alternatives</h2>
   <table>
     <thead><tr><th>Feature</th><th>VEED</th><th>Manual Translation</th><th class="pro-col">SubWhisper Pro</th></tr></thead>
     <tbody>
-      <tr><td>Price</td><td>$24/mo</td><td>$0.12–0.25/word</td><td class="pro-col">€9/mo</td></tr>
-      <tr><td>Speech Level Handling</td><td><span class="cross">&#10007;</span></td><td><span class="check">&#10003;</span> Native</td><td class="pro-col"><span class="check">&#10003;</span> Verified</td></tr>
-      <tr><td>Agglutinative Accuracy</td><td>Basic</td><td><span class="check">&#10003;</span></td><td class="pro-col"><span class="check">&#10003;</span> Multi-pass</td></tr>
-      <tr><td>Konglish Adaptation</td><td><span class="cross">&#10007;</span></td><td><span class="check">&#10003;</span></td><td class="pro-col"><span class="check">&#10003;</span></td></tr>
-      <tr><td>Turnaround Time</td><td>Minutes</td><td>Days</td><td class="pro-col">Minutes</td></tr>
-      <tr><td>ASS/CJK Export</td><td><span class="cross">&#10007;</span></td><td>N/A</td><td class="pro-col"><span class="check">&#10003;</span></td></tr>
+      <tr><td>Price</td><td>See VEED's pricing page</td><td>Varies by translator</td><td class="pro-col">€9 per 30-day pack</td></tr>
+      <tr><td>Speech levels</td><td><span class="cross">&#10007;</span> Not verified</td><td><span class="check">&#10003;</span> Native</td><td class="pro-col"><span class="check">&#10003;</span> Depends on the engine; review in the editor</td></tr>
+      <tr><td>Agglutinative forms</td><td>Not verified</td><td><span class="check">&#10003;</span></td><td class="pro-col"><span class="check">&#10003;</span> Depends on the engine; review in the editor</td></tr>
+      <tr><td>Konglish Adaptation</td><td><span class="cross">&#10007;</span> Not verified</td><td><span class="check">&#10003;</span></td><td class="pro-col"><span class="check">&#10003;</span> Depends on the engine; review in the editor</td></tr>
+      <tr><td>Turnaround Time</td><td>See site</td><td>Days</td><td class="pro-col">Minutes, depending on engine and connection</td></tr>
+      <tr><td>ASS Export</td><td><span class="cross">&#10007;</span> Not verified</td><td>N/A</td><td class="pro-col"><span class="check">&#10003;</span></td></tr>
     </tbody>
   </table>
 </section>
@@ -176,30 +176,30 @@ footer a{color:var(--accent);text-decoration:none}
   <div class="faq-list">
     <div class="faq-item">
       <div class="faq-question">What is Korean captioning and how does it differ from subtitling?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">Korean captioning includes the spoken dialogue plus non-speech information (sound effects, music cues, speaker identification) and is primarily used for accessibility. Korean subtitling typically contains only the spoken dialogue and is used for translation or comprehension support. SubWhisper Pro produces both — generate korean captions for accessibility-compliant video, or subtitles for international audiences with the same AI engine.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">Korean captioning includes the spoken dialogue plus non-speech information (sound effects, music cues) and is primarily used for accessibility. Korean subtitling typically contains only the spoken dialogue and is used for translation or comprehension support. SubWhisper Pro transcribes speech; it does not detect speakers or label sound effects, so add those by hand in the editor if you need captions for accessibility.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">Can SubWhisper Pro translate Korean subtitles to English?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">Yes. Transcribe Korean audio and translate to English or any of 75+ languages. The multi-pass engine restructures Korean's SOV (Subject-Object-Verb) word order into natural English SVO order, rather than producing the awkward "Yoda-speak" that literal Korean-to-English translation creates.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">Yes. Transcribe Korean audio, then translate the subtitles into one target language at a time, among 73 including English, Spanish, German, Japanese, Arabic and more. For another language, relaunch the translation. The multi-pass engine refines its own output; review the result before publishing.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">How accurate is AI Korean subtitle translation?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">Korean's agglutinative grammar and speech level system make it one of the harder languages for AI. SubWhisper Pro's multi-pass approach specifically addresses these challenges — the verification pass checks verb ending consistency, particle usage, and speech level appropriateness within each dialogue context.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">We do not publish accuracy figures: results depend on the recording and the language pair. Multi-pass translation refines its own output, and the editor lets you correct the result before exporting. The free trial (10 minutes of audio, no card needed) lets you judge on your own file.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">What subtitle formats are available for Korean export?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">Export in SRT, VTT, ASS, TXT, and JSON. ASS format supports Hangul font specifications and styling, which is particularly important for Korean subtitles where character clarity affects readability at small sizes.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">SRT, VTT, ASS (fixed style), plain TXT, and JSON. SRT is the most widely used format for YouTube, Premiere Pro, and DaVinci Resolve. SubWhisper Pro does not burn subtitles into the video; it gives you an ffmpeg command to copy if you have ffmpeg.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">How much does the Korean subtitle generator cost?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">€9/month with a 14-day free trial. Card required, nothing charged before day 14. With K-content driving global streaming demand, Korean subtitles are increasingly essential — and SubWhisper Pro makes them accessible at a fraction of professional translation costs.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">€9 for a 30-day pack, no renewal, up to 15 hours of transcription per calendar month, after a free trial of 10 minutes of audio with no card needed. A call counts against the quota only when the engine succeeds.</div></div>
     </div>
   </div>
 </section>
 
 <section class="final-cta">
   <h2>Start Generating Korean Subtitles Today</h2>
-  <p>14-day free trial. Card required, nothing charged before day 14.</p>
+  <p>10 free minutes of audio, no card needed. Then €9 for a 30-day pack, no renewal.</p>
   <a href="https://buy.polar.sh/polar_cl_ISvNmYqnooCwY9eHqcqILy5lboRnmKLvhUm7o36nucw" class="cta">Start Free Trial</a>
 </section>
 

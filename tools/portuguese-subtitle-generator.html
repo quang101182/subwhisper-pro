@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portuguese Subtitle Generator & Captioning Tool — AI-Powered | SubWhisper Pro</title>
-<meta name="description" content="Generate accurate Portuguese subtitles and captions from any video. AI-powered transcription handles Brazilian and European Portuguese differences with multi-pass translation quality.">
+<meta name="description" content="Generate Portuguese subtitles from any video or audio with SubWhisper Pro: AI transcription (Whisper by default), multi-pass translation into 73 languages, SRT/VTT/TXT/ASS/JSON export, no watermark.">
 <meta property="og:title" content="Portuguese Subtitle Generator & Captioning — AI-Powered | SubWhisper Pro">
-<meta property="og:description" content="Generate Portuguese subtitles with Brazilian and European dialect support. Multi-pass AI translation.">
+<meta property="og:description" content="Generate Portuguese subtitles from any video: AI transcription, multi-pass translation, no watermark.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://sub-whisper.com/og-portuguese-subtitle-generator.png">
 <meta property="og:url" content="https://sub-whisper.com/tools/portuguese-subtitle-generator.html">
@@ -17,7 +17,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "SubWhisper Pro — Portuguese Subtitle Generator",
-  "description": "AI-powered Portuguese subtitle generator supporting both Brazilian and European Portuguese with multi-pass translation.",
+  "description": "Portuguese subtitle generator: transcribe audio with an AI engine and translate subtitles to and from Portuguese with multi-pass AI translation.",
   "url": "https://sub-whisper.com/tools/portuguese-subtitle-generator.html",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Web",
@@ -26,10 +26,10 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "Can SubWhisper Pro translate Portuguese subtitles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. SubWhisper Pro transcribes Portuguese audio and translates between Portuguese and 75+ languages, handling the significant differences between Brazilian Portuguese (PT-BR) and European Portuguese (PT-PT)."}},
-    {"@type": "Question", "name": "How accurate is AI Portuguese subtitle translation?", "acceptedAnswer": {"@type": "Answer", "text": "SubWhisper Pro's multi-pass engine achieves near-professional accuracy by verifying gerund vs infinitive usage, pronoun placement, and regional vocabulary — key differentiators between PT-BR and PT-PT that single-pass tools mix up."}},
-    {"@type": "Question", "name": "What subtitle formats can I export?", "acceptedAnswer": {"@type": "Answer", "text": "Export Portuguese subtitles in SRT, VTT, ASS, TXT, and JSON with proper accent and cedilla character support."}},
-    {"@type": "Question", "name": "How much does the Portuguese subtitle generator cost?", "acceptedAnswer": {"@type": "Answer", "text": "€9/month with a 14-day free trial. Card required, nothing charged before day 14. Cancel anytime."}}
+    {"@type": "Question", "name": "Can SubWhisper Pro translate Portuguese subtitles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. SubWhisper Pro transcribes Portuguese audio with an AI engine (Whisper via Groq by default, or MAI-Transcribe-2) and translates subtitles between Portuguese and 73 other languages, one target language at a time, with multi-pass AI translation."}},
+    {"@type": "Question", "name": "How accurate is AI Portuguese subtitle translation?", "acceptedAnswer": {"@type": "Answer", "text": "We do not publish accuracy figures: results depend on the recording and the language pair. Multi-pass translation refines its own output, and the editor lets you correct the result before exporting. The free trial (10 minutes of audio, no card needed) lets you judge on your own file."}},
+    {"@type": "Question", "name": "What subtitle formats can I export?", "acceptedAnswer": {"@type": "Answer", "text": "You can export Portuguese subtitles in SRT, VTT, TXT, ASS (fixed style) and JSON. SubWhisper Pro does not burn subtitles into the video; it gives you an ffmpeg command to copy if you have ffmpeg."}},
+    {"@type": "Question", "name": "How much does the Portuguese subtitle generator cost?", "acceptedAnswer": {"@type": "Answer", "text": "SubWhisper Pro costs €9 for a 30-day pack with no renewal, up to 15 hours of transcription per calendar month, after a free trial of 10 minutes of audio with no card needed. A call counts against the quota only when the engine succeeds."}}
   ]
 },{
   "@context": "https://schema.org",
@@ -118,55 +118,55 @@ footer a{color:var(--accent);text-decoration:none}
 
 <section class="hero">
   <h1><em>Portuguese Subtitle Generator</em> & Captioning Tool — AI-Powered Transcription & Translation</h1>
-  <p>Generate professional Portuguese subtitles from any video or audio. SubWhisper Pro understands the deep differences between Brazilian Portuguese and European Portuguese — from pronoun placement to gerund usage — delivering subtitles tailored to your target audience.</p>
-  <a href="https://buy.polar.sh/polar_cl_ISvNmYqnooCwY9eHqcqILy5lboRnmKLvhUm7o36nucw" class="cta">Generate Portuguese Subtitles Free</a>
-  <span class="price-tag">14 days free — then €9/mo</span>
+  <p>Generate Portuguese subtitles from any video or audio file. SubWhisper Pro transcribes with an AI engine (Whisper by default, or MAI-Transcribe-2) and translates subtitles with multi-pass AI, one target language at a time, into 73 languages including Portuguese. Review and edit the result, then export with no watermark.</p>
+  <a href="https://buy.polar.sh/polar_cl_ISvNmYqnooCwY9eHqcqILy5lboRnmKLvhUm7o36nucw" class="cta">Try SubWhisper Pro Free</a>
+  <span class="price-tag">10 free minutes — then €9 per 30-day pack</span>
 </section>
 
 <section class="how">
   <h2>How It Works</h2>
   <div class="steps">
-    <div class="step"><div class="step-num">1</div><h4>Drop Your File</h4><p>MP4, MKV, MOV, MP3, WAV — up to 5 GB</p></div>
+    <div class="step"><div class="step-num">1</div><h4>Drop Your File</h4><p>Video or audio file; the audio track is extracted in your browser</p></div>
     <div class="step"><div class="step-num">2</div><h4>Select Portuguese</h4><p>Choose Portuguese as source or target language</p></div>
-    <div class="step"><div class="step-num">3</div><h4>Download SRT</h4><p>AI transcribes, translates, and cleans up automatically</p></div>
+    <div class="step"><div class="step-num">3</div><h4>Download SRT</h4><p>Transcribe, review and edit, translate, export SRT and more</p></div>
   </div>
 </section>
 
 <section class="content">
-  <h2>Why SubWhisper Pro for Portuguese Subtitles?</h2>
-  <p>Portuguese is the sixth most spoken language in the world with over 260 million native speakers. Brazil alone accounts for over 210 million — making it the largest Portuguese-speaking country by a factor of twenty compared to Portugal. Add Mozambique, Angola, Cape Verde, Guinea-Bissau, and other Lusophone nations, and Portuguese spans four continents. Brazil's YouTube market is the third largest globally, and Brazilian creators are among the most prolific on the platform. If you want to reach this audience, Portuguese subtitles are not optional.</p>
+  <h2>Portuguese Subtitles: What to Know</h2>
+  <p>Portuguese is spoken by more than 260 million people, the majority in Brazil, plus Portugal, Mozambique, Angola, Cape Verde, Guinea-Bissau, and other Lusophone nations. Brazil is one of the largest video markets in the world, so Portuguese subtitles matter for any creator targeting it.</p>
 
   <h3>Brazilian vs European Portuguese — More Than an Accent</h3>
-  <p>The differences between PT-BR and PT-PT go far beyond pronunciation. Pronoun placement is fundamentally different: Brazilians say "me da" (proclitic) while the Portuguese say "da-me" (enclitic). Gerund constructions ("estou fazendo") are standard in Brazil but replaced by infinitive constructions ("estou a fazer") in Portugal. Even everyday vocabulary diverges — a "onibus" in Brazil is an "autocarro" in Portugal; a "celular" is a "telemovel." Using the wrong variant immediately marks your subtitles as foreign to the target audience. SubWhisper Pro's multi-pass system maintains consistent dialect throughout the translation.</p>
+  <p>The differences between PT-BR and PT-PT go far beyond pronunciation. Pronoun placement is different: Brazilians say "me da" (proclitic) while the Portuguese say "da-me" (enclitic). Gerund constructions ("estou fazendo") are standard in Brazil but replaced by infinitive constructions ("estou a fazer") in Portugal. Vocabulary diverges too ("onibus" vs "autocarro", "celular" vs "telemovel"). Check which variant a translation produces and keep it consistent.</p>
 
   <h3>The Spelling Agreement Complexity</h3>
-  <p>The 1990 Portuguese Language Orthographic Agreement attempted to unify spelling between PT-BR and PT-PT, but implementation has been inconsistent. Words like "facto" (PT-PT) vs "fato" (PT-BR) still differ. SubWhisper Pro handles this by following the predominant spelling conventions of the target variant, ensuring subtitles read naturally whether your audience is in Sao Paulo or Lisbon.</p>
+  <p>The 1990 Portuguese Language Orthographic Agreement attempted to unify spelling between PT-BR and PT-PT, but some words still differ ("facto" vs "fato"). Review spelling in the output against the variant your audience expects.</p>
 
   <h3>Nasal Vowels and Transcription</h3>
-  <p>Portuguese has a rich system of nasal vowels and diphthongs that distinguish it from Spanish and other Romance languages. The sounds in words like "pao," "mae," and "irma" require accurate transcription that preserves tildes and accent marks. SubWhisper Pro's Whisper-based engine handles these phonetic features accurately, producing transcriptions that correctly represent Portuguese phonology.</p>
+  <p>Portuguese has a rich system of nasal vowels and diphthongs that distinguish it from Spanish and other Romance languages. Accurate transcription must preserve tildes and accent marks. Review these in the editor before publishing.</p>
 
   <h3>Features Built for Portuguese Content</h3>
   <ul>
-    <li>PT-BR and PT-PT variant selection with consistent vocabulary throughout</li>
-    <li>Pronoun placement rules (proclitic vs enclitic) verified in multi-pass</li>
-    <li>Gerund vs infinitive construction handling per dialect</li>
-    <li>Proper nasal vowel and accent mark transcription</li>
-    <li>Translation between Portuguese and 75+ languages</li>
-    <li>Export in SRT, VTT, ASS, TXT, and JSON formats</li>
+    <li>Transcription of Brazilian and European Portuguese audio with the Whisper engine (via Groq) or MAI-Transcribe-2</li>
+    <li>Translation between Portuguese and 73 languages, one target language at a time</li>
+    <li>Accents, tildes and cedillas kept as produced; edit them in the editor</li>
+    <li>AI cleanup, search and replace, timing shift and block splitting in the editor</li>
+    <li>Preview the subtitles on the video before exporting</li>
+    <li>Export in SRT, VTT, TXT, ASS (fixed style), and JSON formats</li>
   </ul>
 </section>
 
 <section class="compare">
-  <h2>Portuguese Subtitles: SubWhisper Pro vs Alternatives</h2>
+  <h2>Portuguese Subtitles: SubWhisper Pro and Alternatives</h2>
   <table>
     <thead><tr><th>Feature</th><th>VEED</th><th>Manual Translation</th><th class="pro-col">SubWhisper Pro</th></tr></thead>
     <tbody>
-      <tr><td>Price</td><td>$24/mo</td><td>$0.08–0.18/word</td><td class="pro-col">€9/mo</td></tr>
-      <tr><td>PT-BR / PT-PT Support</td><td>Generic</td><td><span class="check">&#10003;</span> Native</td><td class="pro-col"><span class="check">&#10003;</span> Variant-specific</td></tr>
-      <tr><td>Pronoun Placement</td><td><span class="cross">&#10007;</span></td><td><span class="check">&#10003;</span></td><td class="pro-col"><span class="check">&#10003;</span> Verified</td></tr>
-      <tr><td>Translation Quality</td><td>Single pass</td><td>Human-level</td><td class="pro-col">Multi-pass AI</td></tr>
-      <tr><td>Turnaround Time</td><td>Minutes</td><td>Days</td><td class="pro-col">Minutes</td></tr>
-      <tr><td>ASS Export</td><td><span class="cross">&#10007;</span></td><td>N/A</td><td class="pro-col"><span class="check">&#10003;</span></td></tr>
+      <tr><td>Price</td><td>See VEED's pricing page</td><td>Varies by translator</td><td class="pro-col">€9 per 30-day pack</td></tr>
+      <tr><td>PT-BR / PT-PT</td><td>Not verified</td><td><span class="check">&#10003;</span> Native</td><td class="pro-col"><span class="check">&#10003;</span> Depends on the engine; review in the editor</td></tr>
+      <tr><td>Pronoun Placement</td><td><span class="cross">&#10007;</span> Not verified</td><td><span class="check">&#10003;</span></td><td class="pro-col"><span class="check">&#10003;</span> Depends on the engine; review in the editor</td></tr>
+      <tr><td>Translation Quality</td><td>Not verified</td><td>Human-level</td><td class="pro-col">Multi-pass AI</td></tr>
+      <tr><td>Turnaround Time</td><td>See site</td><td>Days</td><td class="pro-col">Minutes, depending on engine and connection</td></tr>
+      <tr><td>ASS Export</td><td><span class="cross">&#10007;</span> Not verified</td><td>N/A</td><td class="pro-col"><span class="check">&#10003;</span></td></tr>
     </tbody>
   </table>
 </section>
@@ -176,30 +176,30 @@ footer a{color:var(--accent);text-decoration:none}
   <div class="faq-list">
     <div class="faq-item">
       <div class="faq-question">What is Portuguese captioning and how does it differ from subtitling?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">Portuguese captioning includes the spoken dialogue plus non-speech information (sound effects, music cues, speaker identification) and is primarily used for accessibility. Portuguese subtitling typically contains only the spoken dialogue and is used for translation or comprehension support. SubWhisper Pro produces both — generate portuguese captions for accessibility-compliant video, or subtitles for international audiences with the same AI engine.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">Portuguese captioning includes the spoken dialogue plus non-speech information (sound effects, music cues) and is primarily used for accessibility. Portuguese subtitling typically contains only the spoken dialogue and is used for translation or comprehension support. SubWhisper Pro transcribes speech; it does not detect speakers or label sound effects, so add those by hand in the editor if you need captions for accessibility.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">Can SubWhisper Pro translate Portuguese subtitles to other languages?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">Yes. Transcribe Portuguese audio (Brazilian or European) and translate to any of 75+ supported languages. The multi-pass engine handles Portuguese idioms, slang, and colloquialisms naturally rather than producing literal translations that lose meaning.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">Yes. Transcribe Portuguese audio, then translate the subtitles into one target language at a time, among 73 including English, Spanish, German, Japanese, Arabic and more. For another language, relaunch the translation. The multi-pass engine refines its own output; review the result before publishing.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">How accurate is AI Portuguese subtitle translation?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">SubWhisper Pro's multi-pass approach maintains dialect consistency, verifies pronoun placement rules, and checks gerund/infinitive usage — the three biggest failure points when tools mix PT-BR and PT-PT conventions in the same subtitle file.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">We do not publish accuracy figures: results depend on the recording and the language pair. Multi-pass translation refines its own output, and the editor lets you correct the result before exporting. The free trial (10 minutes of audio, no card needed) lets you judge on your own file.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">What subtitle formats are available for Portuguese export?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">Export in SRT, VTT, ASS (with customizable styling), TXT, and JSON. All formats properly encode Portuguese accents, tildes, and cedillas. SRT works with YouTube, Premiere Pro, and all major platforms.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">SRT, VTT, ASS (fixed style), plain TXT, and JSON. SRT is the most widely used format for YouTube, Premiere Pro, and DaVinci Resolve. SubWhisper Pro does not burn subtitles into the video; it gives you an ffmpeg command to copy if you have ffmpeg.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">How much does the Portuguese subtitle generator cost?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">€9/month with a 14-day free trial. Card required, nothing charged before day 14. Given that Brazil is the third-largest YouTube market, Portuguese subtitles offer massive ROI for content creators — and SubWhisper Pro makes it affordable at 3x less than VEED.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">€9 for a 30-day pack, no renewal, up to 15 hours of transcription per calendar month, after a free trial of 10 minutes of audio with no card needed. A call counts against the quota only when the engine succeeds.</div></div>
     </div>
   </div>
 </section>
 
 <section class="final-cta">
   <h2>Start Generating Portuguese Subtitles Today</h2>
-  <p>14-day free trial. Card required, nothing charged before day 14.</p>
+  <p>10 free minutes of audio, no card needed. Then €9 for a 30-day pack, no renewal.</p>
   <a href="https://buy.polar.sh/polar_cl_ISvNmYqnooCwY9eHqcqILy5lboRnmKLvhUm7o36nucw" class="cta">Start Free Trial</a>
 </section>
 

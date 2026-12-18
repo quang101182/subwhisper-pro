@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hindi Subtitle Generator & Captioning Tool — AI-Powered | SubWhisper Pro</title>
-<meta name="description" content="Generate accurate Hindi subtitles and captions from any video. AI-powered transcription with Devanagari script support, Hinglish handling, and multi-pass translation for India's massive audience.">
+<meta name="description" content="Generate Hindi subtitles from any video or audio with SubWhisper Pro: AI transcription (Whisper by default), multi-pass translation into 73 languages, SRT/VTT/TXT/ASS/JSON export, no watermark.">
 <meta property="og:title" content="Hindi Subtitle Generator & Captioning — AI-Powered | SubWhisper Pro">
-<meta property="og:description" content="Generate Hindi subtitles with Devanagari support and Hinglish handling. Multi-pass AI for India's audience.">
+<meta property="og:description" content="Generate Hindi subtitles from any video: AI transcription, multi-pass translation, no watermark.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://sub-whisper.com/og-hindi-subtitle-generator.png">
 <meta property="og:url" content="https://sub-whisper.com/tools/hindi-subtitle-generator.html">
@@ -17,7 +17,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "SubWhisper Pro — Hindi Subtitle Generator",
-  "description": "AI-powered Hindi subtitle generator with Devanagari script support, Hinglish code-switching handling, and multi-pass translation.",
+  "description": "Hindi subtitle generator: transcribe audio with an AI engine and translate subtitles to and from Hindi with multi-pass AI translation.",
   "url": "https://sub-whisper.com/tools/hindi-subtitle-generator.html",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Web",
@@ -26,10 +26,10 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "Can SubWhisper Pro translate Hindi subtitles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. SubWhisper Pro transcribes Hindi audio in Devanagari script and translates between Hindi and 75+ languages. It handles Hinglish code-switching, postpositional grammar, and gender agreement that single-pass tools often miss."}},
-    {"@type": "Question", "name": "How accurate is AI Hindi subtitle translation?", "acceptedAnswer": {"@type": "Answer", "text": "SubWhisper Pro's multi-pass engine specifically addresses Hindi's SOV word order, gender system, and the frequent English code-switching (Hinglish) that characterizes modern Hindi speech, producing significantly more natural subtitles."}},
-    {"@type": "Question", "name": "What subtitle formats can I export?", "acceptedAnswer": {"@type": "Answer", "text": "Export Hindi subtitles in SRT, VTT, ASS, TXT, and JSON. All formats support Devanagari script with proper Unicode encoding."}},
-    {"@type": "Question", "name": "How much does the Hindi subtitle generator cost?", "acceptedAnswer": {"@type": "Answer", "text": "€9/month with a 14-day free trial. Card required, nothing charged before day 14. Cancel anytime."}}
+    {"@type": "Question", "name": "Can SubWhisper Pro translate Hindi subtitles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. SubWhisper Pro transcribes Hindi audio with an AI engine (Whisper via Groq by default, or MAI-Transcribe-2) and translates subtitles between Hindi and 73 other languages, one target language at a time, with multi-pass AI translation."}},
+    {"@type": "Question", "name": "How accurate is AI Hindi subtitle translation?", "acceptedAnswer": {"@type": "Answer", "text": "We do not publish accuracy figures: results depend on the recording and the language pair. Multi-pass translation refines its own output, and the editor lets you correct the result before exporting. The free trial (10 minutes of audio, no card needed) lets you judge on your own file."}},
+    {"@type": "Question", "name": "What subtitle formats can I export?", "acceptedAnswer": {"@type": "Answer", "text": "You can export Hindi subtitles in SRT, VTT, TXT, ASS (fixed style) and JSON. SubWhisper Pro does not burn subtitles into the video; it gives you an ffmpeg command to copy if you have ffmpeg."}},
+    {"@type": "Question", "name": "How much does the Hindi subtitle generator cost?", "acceptedAnswer": {"@type": "Answer", "text": "SubWhisper Pro costs €9 for a 30-day pack with no renewal, up to 15 hours of transcription per calendar month, after a free trial of 10 minutes of audio with no card needed. A call counts against the quota only when the engine succeeds."}}
   ]
 },{
   "@context": "https://schema.org",
@@ -118,55 +118,55 @@ footer a{color:var(--accent);text-decoration:none}
 
 <section class="hero">
   <h1><em>Hindi Subtitle Generator</em> & Captioning Tool — AI-Powered Transcription & Translation</h1>
-  <p>Generate professional Hindi subtitles in Devanagari script from any video or audio. SubWhisper Pro's multi-pass AI handles the code-switching reality of modern Hindi — where Hinglish (Hindi-English mixing) is the norm — plus postpositional grammar and gender agreement that trip up generic subtitle tools.</p>
-  <a href="https://buy.polar.sh/polar_cl_ISvNmYqnooCwY9eHqcqILy5lboRnmKLvhUm7o36nucw" class="cta">Generate Hindi Subtitles Free</a>
-  <span class="price-tag">14 days free — then €9/mo</span>
+  <p>Generate Hindi subtitles from any video or audio file. SubWhisper Pro transcribes with an AI engine (Whisper by default, or MAI-Transcribe-2) and translates subtitles with multi-pass AI, one target language at a time, into 73 languages including Hindi. Review and edit the result, then export with no watermark.</p>
+  <a href="https://buy.polar.sh/polar_cl_ISvNmYqnooCwY9eHqcqILy5lboRnmKLvhUm7o36nucw" class="cta">Try SubWhisper Pro Free</a>
+  <span class="price-tag">10 free minutes — then €9 per 30-day pack</span>
 </section>
 
 <section class="how">
   <h2>How It Works</h2>
   <div class="steps">
-    <div class="step"><div class="step-num">1</div><h4>Drop Your File</h4><p>MP4, MKV, MOV, MP3, WAV — up to 5 GB</p></div>
+    <div class="step"><div class="step-num">1</div><h4>Drop Your File</h4><p>Video or audio file; the audio track is extracted in your browser</p></div>
     <div class="step"><div class="step-num">2</div><h4>Select Hindi</h4><p>Choose Hindi as source or target language</p></div>
-    <div class="step"><div class="step-num">3</div><h4>Download SRT</h4><p>AI transcribes, translates, and cleans up automatically</p></div>
+    <div class="step"><div class="step-num">3</div><h4>Download SRT</h4><p>Transcribe, review and edit, translate, export SRT and more</p></div>
   </div>
 </section>
 
 <section class="content">
-  <h2>Why SubWhisper Pro for Hindi Subtitles?</h2>
-  <p>Hindi is the third most spoken language in the world with over 600 million speakers, including approximately 345 million native speakers and 274 million second-language speakers across India, Nepal, Fiji, and global diaspora communities. India's internet population has surpassed 900 million users, with video consumption growing at 25% annually. YouTube India is the platform's largest market by user count, and Bollywood produces over 1,500 films per year. Hindi subtitles are not a niche — they are a gateway to one of the world's fastest-growing digital audiences.</p>
+  <h2>Hindi Subtitles: What to Know</h2>
+  <p>Hindi is one of the most spoken languages in the world, with hundreds of millions of speakers across India, Nepal, Fiji, and diaspora communities. India's online video audience is enormous, and Hindi subtitles are a gateway to it.</p>
 
   <h3>The Hinglish Reality</h3>
-  <p>Modern spoken Hindi, especially in urban India and in media content, is heavily mixed with English. A typical Bollywood dialogue might contain: "Yaar, mujhe ek meeting attend karni hai, toh please time pe aa jana." This sentence uses Hindi grammar with English words ("meeting," "attend," "please," "time") seamlessly integrated. Most subtitle generators either treat this as pure Hindi (garbling the English words in Devanagari) or as English (missing the Hindi structure entirely). SubWhisper Pro's transcription engine recognizes code-switching patterns, correctly transcribing Hindi portions in Devanagari while handling English insertions appropriately.</p>
+  <p>Modern spoken Hindi, especially in urban India and in media content, is heavily mixed with English ("Hinglish"). A typical dialogue might contain Hindi grammar with English words seamlessly integrated. Most engines either treat this as pure Hindi or as English; check how the transcript renders the English insertions and correct it in the editor.</p>
 
   <h3>Postpositions and Gender Agreement</h3>
-  <p>Unlike European languages with prepositions, Hindi uses postpositions — "ghar mein" (house in) rather than "in house." This SOV (Subject-Object-Verb) structure means the verb comes at the end of the sentence, and translating from English requires restructuring the entire sentence rather than word-by-word replacement. Additionally, Hindi assigns gender to all nouns (including inanimate objects) and verbs must agree with the subject's gender. "Ladka gaya" (boy went-masc) vs "ladki gayi" (girl went-fem). SubWhisper Pro's multi-pass verification checks gender agreement across entire sentences, catching mismatches that plague single-pass tools.</p>
+  <p>Unlike European languages with prepositions, Hindi uses postpositions, and its SOV structure puts the verb at the end of the sentence, so translating from English requires restructuring rather than word-by-word replacement. Hindi also assigns gender to nouns and verbs must agree with the subject's gender. Review gender agreement when you review a translation.</p>
 
   <h3>Devanagari Script Complexity</h3>
-  <p>Hindi is written in Devanagari, a complex abugida script where consonants carry inherent vowels that are modified by diacritical marks (matras). Proper Devanagari rendering requires correct conjunct consonant formation, vowel sign placement, and halant processing. Subtitle files must use proper Unicode encoding to display Devanagari correctly across all players and platforms. SubWhisper Pro generates fully Unicode-compliant Devanagari text that renders correctly on YouTube, VLC, mobile players, and broadcast systems.</p>
+  <p>Hindi is written in Devanagari, a complex abugida script where consonants carry inherent vowels modified by diacritical marks (matras). Subtitle files must use proper Unicode encoding to display Devanagari correctly across players. Check the rendering in your player before publishing.</p>
 
   <h3>Features Built for Hindi Content</h3>
   <ul>
-    <li>Hinglish code-switching recognition in transcription</li>
-    <li>Proper Devanagari script output with Unicode compliance</li>
-    <li>Gender agreement verification across sentences in multi-pass</li>
-    <li>SOV word order restructuring for accurate English-to-Hindi translation</li>
-    <li>Formal (aap) vs informal (tum/tu) register consistency</li>
-    <li>Export in SRT, VTT, ASS, TXT, and JSON with Devanagari support</li>
+    <li>Transcription of Hindi (including Hinglish) with the Whisper engine (via Groq) or MAI-Transcribe-2</li>
+    <li>Devanagari output in UTF-8</li>
+    <li>Translation between Hindi and 73 languages, one target language at a time</li>
+    <li>AI cleanup, search and replace, timing shift and block splitting in the editor</li>
+    <li>Preview the subtitles on the video before exporting</li>
+    <li>Export in SRT, VTT, TXT, ASS (fixed style), and JSON (UTF-8)</li>
   </ul>
 </section>
 
 <section class="compare">
-  <h2>Hindi Subtitles: SubWhisper Pro vs Alternatives</h2>
+  <h2>Hindi Subtitles: SubWhisper Pro and Alternatives</h2>
   <table>
     <thead><tr><th>Feature</th><th>VEED</th><th>Manual Translation</th><th class="pro-col">SubWhisper Pro</th></tr></thead>
     <tbody>
-      <tr><td>Price</td><td>$24/mo</td><td>$0.06–0.15/word</td><td class="pro-col">€9/mo</td></tr>
-      <tr><td>Hinglish Handling</td><td><span class="cross">&#10007;</span></td><td><span class="check">&#10003;</span> Native</td><td class="pro-col"><span class="check">&#10003;</span> Code-switch aware</td></tr>
-      <tr><td>Gender Agreement</td><td><span class="cross">&#10007;</span></td><td><span class="check">&#10003;</span></td><td class="pro-col"><span class="check">&#10003;</span> Verified</td></tr>
-      <tr><td>Devanagari Quality</td><td>Basic</td><td><span class="check">&#10003;</span></td><td class="pro-col"><span class="check">&#10003;</span> Unicode-compliant</td></tr>
-      <tr><td>Turnaround Time</td><td>Minutes</td><td>Days</td><td class="pro-col">Minutes</td></tr>
-      <tr><td>ASS Export</td><td><span class="cross">&#10007;</span></td><td>N/A</td><td class="pro-col"><span class="check">&#10003;</span></td></tr>
+      <tr><td>Price</td><td>See VEED's pricing page</td><td>Varies by translator</td><td class="pro-col">€9 per 30-day pack</td></tr>
+      <tr><td>Hinglish</td><td><span class="cross">&#10007;</span> Not verified</td><td><span class="check">&#10003;</span> Native</td><td class="pro-col"><span class="check">&#10003;</span> Depends on the engine; review in the editor</td></tr>
+      <tr><td>Gender Agreement</td><td><span class="cross">&#10007;</span> Not verified</td><td><span class="check">&#10003;</span></td><td class="pro-col"><span class="check">&#10003;</span> Depends on the engine; review in the editor</td></tr>
+      <tr><td>Devanagari script</td><td>Not verified</td><td><span class="check">&#10003;</span></td><td class="pro-col"><span class="check">&#10003;</span> Depends on the engine; review in the editor</td></tr>
+      <tr><td>Turnaround Time</td><td>See site</td><td>Days</td><td class="pro-col">Minutes, depending on engine and connection</td></tr>
+      <tr><td>ASS Export</td><td><span class="cross">&#10007;</span> Not verified</td><td>N/A</td><td class="pro-col"><span class="check">&#10003;</span></td></tr>
     </tbody>
   </table>
 </section>
@@ -176,30 +176,30 @@ footer a{color:var(--accent);text-decoration:none}
   <div class="faq-list">
     <div class="faq-item">
       <div class="faq-question">What is Hindi captioning and how does it differ from subtitling?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">Hindi captioning includes the spoken dialogue plus non-speech information (sound effects, music cues, speaker identification) and is primarily used for accessibility. Hindi subtitling typically contains only the spoken dialogue and is used for translation or comprehension support. SubWhisper Pro produces both — generate hindi captions for accessibility-compliant video, or subtitles for international audiences with the same AI engine.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">Hindi captioning includes the spoken dialogue plus non-speech information (sound effects, music cues) and is primarily used for accessibility. Hindi subtitling typically contains only the spoken dialogue and is used for translation or comprehension support. SubWhisper Pro transcribes speech; it does not detect speakers or label sound effects, so add those by hand in the editor if you need captions for accessibility.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">Can SubWhisper Pro translate Hindi subtitles to English?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">Yes. Transcribe Hindi audio (including Hinglish) and translate to English or any of 75+ languages. The multi-pass engine restructures Hindi's SOV word order into natural English SVO order and handles the Hinglish code-switching that characterizes modern Hindi media content.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">Yes. Transcribe Hindi audio, then translate the subtitles into one target language at a time, among 73 including English, Spanish, German, Japanese, Arabic and more. For another language, relaunch the translation. The multi-pass engine refines its own output; review the result before publishing.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">How accurate is AI Hindi subtitle translation?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">Hindi presents unique challenges: Hinglish code-switching, postpositional grammar, gendered verbs, and Devanagari script complexity. SubWhisper Pro's multi-pass engine addresses all four with dedicated verification, producing Hindi subtitles that feel natural to native speakers rather than machine-generated.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">We do not publish accuracy figures: results depend on the recording and the language pair. Multi-pass translation refines its own output, and the editor lets you correct the result before exporting. The free trial (10 minutes of audio, no card needed) lets you judge on your own file.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">What subtitle formats are available for Hindi export?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">Export in SRT, VTT, ASS, TXT, and JSON. All formats use proper Unicode encoding for Devanagari script, ensuring correct rendering on YouTube, VLC, mobile players, and all major platforms. ASS format allows custom Devanagari font selection.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">SRT, VTT, ASS (fixed style), plain TXT, and JSON. SRT is the most widely used format for YouTube, Premiere Pro, and DaVinci Resolve. SubWhisper Pro does not burn subtitles into the video; it gives you an ffmpeg command to copy if you have ffmpeg.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-question">How much does the Hindi subtitle generator cost?<span class="faq-icon">+</span></div>
-      <div class="faq-answer"><div class="faq-answer-inner">€9/month with a 14-day free trial. Card required, nothing charged before day 14. With India's 900M+ internet users and YouTube India being the world's largest market, Hindi subtitles represent one of the highest-ROI localization investments for content creators.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">€9 for a 30-day pack, no renewal, up to 15 hours of transcription per calendar month, after a free trial of 10 minutes of audio with no card needed. A call counts against the quota only when the engine succeeds.</div></div>
     </div>
   </div>
 </section>
 
 <section class="final-cta">
   <h2>Start Generating Hindi Subtitles Today</h2>
-  <p>14-day free trial. Card required, nothing charged before day 14.</p>
+  <p>10 free minutes of audio, no card needed. Then €9 for a 30-day pack, no renewal.</p>
   <a href="https://buy.polar.sh/polar_cl_ISvNmYqnooCwY9eHqcqILy5lboRnmKLvhUm7o36nucw" class="cta">Start Free Trial</a>
 </section>
 
