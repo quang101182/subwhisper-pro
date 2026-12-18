@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙</text></svg>">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
-<title>SubWhisper Pro v1.6.0 — App</title>
+<title>SubWhisper Pro v1.7.0 — App</title>
 <meta name="description" content="AI-powered subtitle generator with multi-pass translation in 75+ languages. Drop a video, get accurate SRT/VTT in minutes. €9/mo, 14-day free trial.">
 <link rel="canonical" href="https://sub-whisper.com/">
 <meta property="og:title" content="SubWhisper Pro — AI Subtitle Generator & Translator">
@@ -1134,7 +1134,7 @@ body.light .wt.cur{background:rgba(138,100,0,.2);box-shadow:0 0 0 1px rgba(138,1
 <header>
   <div class="logo">
     <div class="logo-text"><span class="logo-sub">Sub</span><span class="logo-whisper">Whisper</span></div>
-    <span class="ver-badge">Pro v1.6.0</span>
+    <span class="ver-badge">Pro v1.7.0</span>
   </div>
   <div class="hdr-r">
     <div id="apiBar" title="API keys configured" style="display:none">
@@ -1143,7 +1143,7 @@ body.light .wt.cur{background:rgba(138,100,0,.2);box-shadow:0 0 0 1px rgba(138,1
       <span class="achip" title="DeepSeek · translation + AI • optimal CJK"><span class="adot" id="adotDSK"></span><span class="achip-lbl">DSK</span></span>
       <span class="achip" title="Gemini · translation + AI"><span class="adot" id="adotGEM"></span><span class="achip-lbl">GEM</span></span>
       <span class="achip" title="Azure · translation fallback"><span class="adot" id="adotAZR"></span><span class="achip-lbl">AZR</span></span>
-      <span class="achip" title="AssemblyAI · word-level • RICH view"><span class="adot" id="adotAAI"></span><span class="achip-lbl">AAI</span></span>
+      <span class="achip" title="Word view"><span class="adot" id="adotAAI"></span><span class="achip-lbl">AAI</span></span>
       <span class="achip" title="Worker CF · large cloud files"><span class="adot" id="adotWRK"></span><span class="achip-lbl">WRK</span></span>
       <span class="achip" title="API Gateway · centralized keys"><span class="adot" id="adotGWY"></span><span class="achip-lbl">GWY</span></span>
       <span class="achip" title="Google Drive · auto DIAG export"><span class="adot" id="adotDRV"></span><span class="achip-lbl">DRV</span></span>
@@ -1156,6 +1156,7 @@ body.light .wt.cur{background:rgba(138,100,0,.2);box-shadow:0 0 0 1px rgba(138,1
       <div><span id="usageTx">0</span>/<span id="usageTxMax">50</span> transcriptions</div>
       <div><span id="usageTr">0</span>/<span id="usageTrMax">500</span> translations</div>
       <div id="usageHours" style="display:none;color:#eab308;font-weight:600"></div>
+      <div id="usagePlan" style="display:none"></div>
     </div>
     <button class="icon-btn" id="cfgBtn" onclick="toggleConfig()" title="Settings" style="display:none">&#9881;&#65039;</button>
     <button class="icon-btn" id="thmBtn" onclick="toggleTheme()" title="Theme">&#127769;</button>
@@ -1720,8 +1721,8 @@ body.light .wt.cur{background:rgba(138,100,0,.2);box-shadow:0 0 0 1px rgba(138,1
 </div>
 
 <footer>
-  <span class="ft">SubWhisper Pro v1.6.0</span>
-  <span class="ft">Universal-3-pro &middot; 99 languages</span>
+  <span class="ft">SubWhisper Pro v1.7.0</span>
+  <span class="ft">Whisper &middot; 73 languages</span>
 </footer>
 
 <script src="prompts.js"></script>
@@ -1998,11 +1999,14 @@ function getGatewayKey() {
   return v;
 }
 var GATEWAY_URL = 'https://api-gateway-pro.quang101182.workers.dev';
+// v1.7.0 : lien de paiement du pack 30 jours (9 €, sans renouvellement). Vide => les boutons d'achat mènent à la page de vente.
+var PACK_CHECKOUT_URL = '';
 
 // v1.4.2 (05/10) : au demarrage DEUX verifications partent (0,3 s puis 1,5 s via pingAllApis) et peuvent se
 // chevaucher. Seule la PLUS RECENTE decide de la LED (une ancienne, lente ou en echec, ne repeint plus le
 // rouge par-dessus un vert). Et une erreur JS APRES une connexion reussie n'est plus affichee « erreur reseau ».
 var _gwSeq = 0, _gwEnCours = null, _gwCleEnCours = null;
+var _gwRefus = null;   // v1.7.0 : dernier refus de /config (clé expirée / révoquée), relu par transcribe()
 // Une seule verification EN COURS par cle : un 2e appel pendant la 1re (pingAllApis a 1,5 s) attend son
 // resultat au lieu d'en lancer une autre qui pourrait expirer et repeindre la LED en rouge.
 function fetchGatewayConfig() {
@@ -2036,10 +2040,24 @@ async function _fetchGatewayConfig() {
     var ctrl = new AbortController(); minuteur = setTimeout(function(){ ctrl.abort(); }, 12000);   // 8 s -> 12 s : marge reseau mobile
     var resp = await fetch(GATEWAY_URL + '/config', { headers:{ 'X-Pro-Key':gk }, signal:ctrl.signal });
     if (seq !== _gwSeq) return;
-    if (!resp.ok) { setDot('GWY','err'); document.getElementById('gatewayInfo').textContent = '❌ Invalid license key'; return; }
+    if (!resp.ok) {
+      setDot('GWY','err');
+      // v1.7.0 : clé expirée / révoquée = message clair (au lieu de « Invalid license key ») ; le reste est inchangé.
+      var corpsRefus = null;
+      if (resp.status === 403) { try { corpsRefus = await resp.json(); } catch(e0) {} }
+      if (seq !== _gwSeq) return;
+      var refus = _configRefus(resp.status, corpsRefus);
+      _gwRefus = refus;
+      if (refus) {
+        document.getElementById('gatewayInfo').textContent = '❌ ' + refus.message;
+        if (refus.pack) showErrPack(refus.message); else showErr(refus.message);
+        return;
+      }
+      document.getElementById('gatewayInfo').textContent = '❌ Invalid license key'; return;
+    }
     var cfg = await resp.json();
     if (seq !== _gwSeq) return;   // une verification plus recente a pris le relais
-    setDot('GWY','ok'); connecte = true;
+    setDot('GWY','ok'); connecte = true; _gwRefus = null;
     var apis = cfg.apis || [];
     document.getElementById('gatewayInfo').textContent = '✅ ' + apis.length + ' APIs: ' + (apis.join(', ') || '—');
     // Update usage meter
@@ -2054,6 +2072,7 @@ async function _fetchGatewayConfig() {
       window._proUsage = { tx: mu.transcriptions || 0, tr: mu.translations || 0, txMax: li.transcriptions || 50, trMax: li.translations || 500 };
     }
     afficherHeures(cfg.hours);
+    afficherPlan(cfg);
     // Allumer les dots individuels selon les APIs actives dans le gateway
     var GW_DOT_MAP = { GROQ:'GRQ', OPENAI:'OAI', GEMINI:'GEM', DEEPSEEK:'DSK', ASSEMBLYAI:'AAI', AZURE:'AZR' };
     Object.keys(GW_DOT_MAP).forEach(function(api) {
@@ -2084,6 +2103,51 @@ function afficherHeures(h) {
   el.style.display = h ? '' : 'none';
   if (h) el.textContent = h.used_hours + ' h of ' + h.limit_hours + ' h used this month. Resets on the 1st.';
 }
+// v1.7.0 : date courte en anglais (« 25 Dec 2026 ») ; '' si absente ou illisible. Accepte ISO ou epoch (s ou ms).
+function _dateCourte(v) {
+  var d = null;
+  if (typeof v === 'number' && isFinite(v)) d = new Date(v < 1e12 ? v * 1000 : v);
+  else if (typeof v === 'string' && v) { var n = Date.parse(v); if (!isNaN(n)) d = new Date(n); }
+  if (!d || isNaN(d.getTime())) return '';
+  var mois = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return d.getDate() + ' ' + mois[d.getMonth()] + ' ' + d.getFullYear();
+}
+// v1.7.0 — ligne de plan affichée sous le compteur du mois (fonction pure, testée au banc).
+// '' = rien à afficher : « pro » et l'ancien essai « trial » ne changent pas.
+function libellePlan(cfg) {
+  if (!cfg) return '';
+  if (cfg.plan === 'try') {
+    var fin = cfg.expires_at ? _dateCourte(cfg.expires_at) : '';
+    var t = cfg.trial;
+    if (!t) return 'Free trial' + (fin ? ' · ends ' + fin : '');
+    var li = cfg.limits || {};
+    return 'Free trial: ' + Math.floor((t.used_seconds || 0) / 60) + ' of ' + Math.round((t.limit_seconds || 600) / 60) +
+      ' minutes used · ' + (li.transcriptions || 2) + ' transcriptions' + (fin ? ' · ends ' + fin : '');
+  }
+  if (cfg.pack && cfg.pack.valid_until) {
+    var finPack = _dateCourte(cfg.pack.valid_until);
+    return '30-day pack' + (finPack ? ', valid until ' + finPack : '') + ' · no renewal';
+  }
+  return '';
+}
+function afficherPlan(cfg) {
+  var el = document.getElementById('usagePlan');
+  if (!el) return;
+  var texte = libellePlan(cfg);
+  el.textContent = texte;
+  el.style.display = texte ? '' : 'none';
+  if (texte && cfg.monthlyUsage && cfg.limits) document.getElementById('usageMeter').style.display = '';
+}
+// v1.7.0 — refus de /config (fonction pure, testée au banc) : null = libellé actuel (« Invalid license key »).
+function _configRefus(status, corps) {
+  if (status !== 403 || !corps || typeof corps !== 'object') return null;
+  if (corps.code === 'expired') {
+    var fin = _dateCourte(corps.expiresAt);
+    return { message: 'Your access ' + (fin ? 'ended on ' + fin : 'ended') + '. Buy a new 30-day pack (€9, no renewal).', pack: true };
+  }
+  if (corps.code === 'revoked') return { message: 'This key was cancelled.', pack: false };
+  return null;
+}
 var _heuresVuesA = 0;
 function rafraichirHeures() {
   var cle = getGatewayKey(), maintenant = Date.now();
@@ -2091,7 +2155,7 @@ function rafraichirHeures() {
   _heuresVuesA = maintenant;
   fetch(GATEWAY_URL + '/config', { headers: { 'X-Pro-Key': cle } })
     .then(function(r) { return r.ok ? r.json() : null; })
-    .then(function(c) { if (c) afficherHeures(c.hours); })
+    .then(function(c) { if (c) { afficherHeures(c.hours); afficherPlan(c); } })
     .catch(function() {});
 }
 
@@ -2189,6 +2253,8 @@ function handleFile(f) {
   var extractBtn = document.getElementById('extractBtn');
   if (extractBtn) extractBtn.style.display = isAudio ? 'none' : 'inline-block';
   hideErr(); hideRes(); updateSbtn();
+  // v1.7.0 : clé expirée / révoquée -> le message (et son bouton pack) survit au choix d'un fichier
+  if (_gwRefus) { if (_gwRefus.pack) showErrPack(_gwRefus.message); else showErr(_gwRefus.message); }
 }
 
 var _srcCollapsed = false;
@@ -2662,7 +2728,8 @@ async function transcribeGroq() {
     }
     setProg(false);
     document.getElementById('cb').classList.remove('vis');
-    showErr((e.message || String(e)) + (isAuthErr ? '\n→ Invalid Groq key. Generate one at console.groq.com' : ''));
+    if (e.pack) showErrPack(e.message);   // v1.7.0 : essai gratuit épuisé
+    else showErr((e.message || String(e)) + (isAuthErr ? '\n→ Invalid Groq key. Generate one at console.groq.com' : ''));
     updateSbtn(); setSt('err');
   }
 }
@@ -2853,6 +2920,18 @@ async function transcribeChunkOpenAI(file, srcLang, key, chunkNum, totalChunks, 
   return { srt: srt, lang: lang, segments: segments, rawSegments: rawSegmentsForLog };
 }
 
+// v1.7.0 — refus d'une tranche Groq (fonction pure, testée au banc). 402 « trial_hours_reached » (essai gratuit
+// épuisé) : message du service tel quel, marqué .pack pour afficher le bouton d'achat. Tout le reste : libellé inchangé.
+function _erreurGroq(chunkNum, totalChunks, resp, errData) {
+  var err = (errData && typeof errData.error === 'object' && errData.error) || null;
+  if (resp.status === 402 && err && err.code === 'trial_hours_reached') {
+    var ePack = new Error(err.message || 'Your free trial is used up. Buy a 30-day pack to continue.');
+    ePack.pack = true;
+    return ePack;
+  }
+  return new Error('Groq chunk ' + chunkNum + '/' + totalChunks + ' — ' + (errData.error ? errData.error.message : resp.statusText));
+}
+
 async function transcribeChunkGroq(file, srcLang, key, chunkNum, totalChunks, offsetSec, chunkDurSec) {
   var formData = new FormData();
   formData.append('file', file);
@@ -2866,7 +2945,7 @@ async function transcribeChunkGroq(file, srcLang, key, chunkNum, totalChunks, of
   var resp = await fetch(_grqUrl, { method: 'POST', headers: _grqHdr, body: formData, signal: _abortCtrl ? _abortCtrl.signal : undefined });
   if (!resp.ok) {
     var errData = await resp.json().catch(function() { return {}; });
-    throw new Error('Groq chunk ' + chunkNum + '/' + totalChunks + ' — ' + (errData.error ? errData.error.message : resp.statusText));
+    throw _erreurGroq(chunkNum, totalChunks, resp, errData);
   }
   var data = await resp.json();
   if (_gwKeyGRQ) bumpUsage('transcription');
@@ -2986,6 +3065,10 @@ async function _fetchMaiReessai(url, opts, chunkNum, totalChunks) {
   }
 }
 
+// v1.7.0 — vrai si le corps d'un 402 est le refus « trial_hours_reached » (fonction pure, testée au banc).
+function _estRefusPack(texte) {
+  try { var c = JSON.parse(texte); return !!(c && c.error && c.error.code === 'trial_hours_reached'); } catch (e) { return false; }
+}
 async function transcribeChunkMai(file, srcLang, key, chunkNum, totalChunks, offsetSec, chunkDurSec) {
   var f = await _fichierPourMai(file);
   var _gwKey = getGatewayKey();
@@ -3001,7 +3084,14 @@ async function transcribeChunkMai(file, srcLang, key, chunkNum, totalChunks, off
   }, chunkNum, totalChunks);
   if (!resp.ok) {
     var t = await resp.text().catch(function() { return ''; });
-    if (resp.status === 402) { try { throw new Error(JSON.parse(t).error.message); } catch (e2) { throw new Error(e2.message || t.slice(0, 160)); } }
+    if (resp.status === 402) {
+      try { throw new Error(JSON.parse(t).error.message); }
+      catch (e2) {
+        var e402 = new Error(e2.message || t.slice(0, 160));
+        if (_estRefusPack(t)) e402.pack = true;   // v1.7.0 : essai gratuit épuisé -> message du service + bouton pack
+        throw e402;
+      }
+    }
     throw new Error('MAI chunk ' + chunkNum + '/' + totalChunks + ' : HTTP ' + resp.status + ' ' + t.slice(0, 160));
   }
   var data = await resp.json();
@@ -3710,6 +3800,19 @@ function hideRes() {
   document.getElementById('ffmpegWrap').classList.remove('vis');
 }
 function showErr(m) { var e = document.getElementById('ew'); e.textContent = 'ERROR: ' + m; e.classList.add('vis'); }
+// v1.7.0 : même barre d'erreur + un bouton vers le pack 30 jours (style .ab existant).
+function showErrPack(m) {
+  var e = document.getElementById('ew');
+  e.textContent = 'ERROR: ' + m + '\n→ ';
+  var a = document.createElement('a');
+  a.className = 'ab';
+  a.href = PACK_CHECKOUT_URL || '/';
+  a.target = '_blank';
+  a.style.cssText = 'display:inline-block;text-decoration:none;margin-top:4px';
+  a.textContent = 'Buy a 30-day pack (€9)';
+  e.appendChild(a);
+  e.classList.add('vis');
+}
 function hideErr() { document.getElementById('ew').classList.remove('vis'); }
 function getCurrentSRT() { return document.getElementById('sp').value; }
 
@@ -4733,7 +4836,7 @@ async function exportDiag() {
   var engine = getAIEngine();
   var diag = {
     type: 'DIAG',
-    version: 'pro-v1.6.0',
+    version: 'pro-v1.7.0',
     date: new Date().toISOString(),
     file: origName || 'unknown',
     lang_source: src,
@@ -6799,6 +6902,13 @@ if ('serviceWorker' in navigator) {
     <button onclick="activateByEmail()" id="proEmailBtn" style="width:100%;padding:10px;border-radius:8px;border:none;background:var(--accent);color:var(--sbtn-fg);font-weight:600;cursor:pointer;font-size:14px">Activate</button>
     <p id="proOnboardErr" style="color:#ff4d6d;font-size:12px;margin-top:8px;display:none"></p>
     <p id="proOnboardOk" style="color:var(--accent2);font-size:12px;margin-top:8px;display:none"></p>
+    <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border2)">
+      <p style="margin-bottom:6px;font-family:var(--sans);font-weight:600;font-size:14px">Try free — no card needed</p>
+      <p style="color:var(--muted);font-size:12px;margin-bottom:12px">10 minutes of audio &middot; 2 transcriptions &middot; 20 translations &middot; 7 days</p>
+      <input type="email" id="tryEmailInput" placeholder="your@email.com" style="width:100%;padding:10px 14px;border-radius:8px;border:1px solid var(--border2);background:var(--surface);color:var(--text);font-size:14px;margin-bottom:10px">
+      <button onclick="demarrerEssai()" id="tryBtn" style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;font-size:14px">Start free trial</button>
+      <p id="tryErr" style="color:#ff4d6d;font-size:12px;margin-top:8px;display:none"></p>
+    </div>
     <details style="margin-top:16px">
       <summary style="color:var(--muted);font-size:11px;cursor:pointer">Have a license key instead?</summary>
       <div style="margin-top:8px">
@@ -6806,7 +6916,7 @@ if ('serviceWorker' in navigator) {
         <button onclick="activateProKey()" style="width:100%;padding:8px;border-radius:8px;border:none;background:var(--surface);color:var(--text);font-weight:500;cursor:pointer;font-size:13px;border:1px solid var(--border2)">Activate Key</button>
       </div>
     </details>
-    <p style="color:var(--muted);font-size:11px;margin-top:16px;text-align:center">Don't have an account? <a href="https://buy.polar.sh/polar_cl_ISvNmYqnooCwY9eHqcqILy5lboRnmKLvhUm7o36nucw" target="_blank" style="color:var(--accent)">Get SubWhisper Pro</a></p>
+    <p style="color:var(--muted);font-size:11px;margin-top:16px;text-align:center">Don't have an account? <a href="/" data-pack target="_blank" style="color:var(--accent)">Get SubWhisper Pro</a></p>
   </div>
 </div>
 <script>
@@ -6853,6 +6963,66 @@ function activateByEmail() {
     _showErr('Connection error. Please try again.');
   });
 }
+// v1.7.0 : essai gratuit sans carte (plan « try ») — POST /api/trial, SANS clé. Les 3 voies ci-dessus sont inchangées.
+function _showTryErr(msg) {
+  var e = document.getElementById('tryErr');
+  e.textContent = msg; e.style.display = 'block';
+}
+// Refus de /api/trial (fonction pure, testée au banc) : message du service ; « already_has_key » guide vers « Activate ».
+function _essaiRefusMessage(status, data) {
+  var err = (data && data.error) || '';
+  var msg = (typeof err === 'string') ? err : (err.message || '');
+  var code = (err && typeof err === 'object') ? (err.code || '') : '';
+  if (code === 'already_has_key') return (msg ? msg + ' ' : '') + 'Use "Activate" above with the email you used at checkout.';
+  if (msg) return msg;
+  if (status === 429) return 'Too many free trials from this connection. Please try again later.';
+  if (status === 400) return 'Please enter a valid email.';
+  return 'Free trial could not start. Please try again.';
+}
+function demarrerEssai() {
+  var email = document.getElementById('tryEmailInput').value.trim();
+  if (!email || email.indexOf('@') < 1) { _showTryErr('Please enter a valid email.'); return; }
+  var btn = document.getElementById('tryBtn');
+  btn.textContent = 'Starting...'; btn.disabled = true;
+  fetch(GATEWAY_URL + '/api/trial', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: email })
+  }).then(function(r) {
+    return r.json().catch(function() { return {}; }).then(function(d) { return { status: r.status, data: d }; });
+  }).then(function(res) {
+    btn.textContent = 'Start free trial'; btn.disabled = false;
+    var d = res.data || {};
+    if (res.status === 200 && d.ok && d.key) {
+      _showOk('Free trial started! Loading...');
+      setTimeout(function() { _storeKeyAndClose(d.key); _banniereEssai(d); }, 500);
+      return;
+    }
+    if (d && d.error && d.error.code === 'already_has_key') document.getElementById('proEmailInput').value = email;
+    _showTryErr(_essaiRefusMessage(res.status, d));
+  }).catch(function() {
+    btn.textContent = 'Start free trial'; btn.disabled = false;
+    _showTryErr('Connection error. Please try again.');
+  });
+}
+// Bandeau discret dans le compteur du header, visible avant la 1re lecture de /config (qui le remplace par l'usage réel).
+function _banniereEssai(d) {
+  var ligne = document.getElementById('usagePlan');
+  if (!ligne) return;
+  var fin = _dateCourte(d.expiresAt);
+  ligne.textContent = 'Free trial: ' + Math.round(((d.trial && d.trial.limit_seconds) || 600) / 60) + ' minutes of audio' + (fin ? ' · ends ' + fin : '');
+  ligne.style.display = '';
+  if (d.limits) {
+    document.getElementById('usageTxMax').textContent = d.limits.transcriptions || 2;
+    document.getElementById('usageTrMax').textContent = d.limits.translations || 20;
+  }
+  document.getElementById('usageMeter').style.display = '';
+}
+// v1.7.0 : tous les liens d'achat de l'appli -> pack (ou la page de vente tant que PACK_CHECKOUT_URL est vide).
+(function() {
+  var as = document.querySelectorAll('a[data-pack]');
+  for (var i = 0; i < as.length; i++) as[i].href = PACK_CHECKOUT_URL || '/';
+})();
 // Activate by key (fallback)
 function activateProKey() {
   var key = document.getElementById('proKeyInput').value.trim();
