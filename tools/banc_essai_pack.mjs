@@ -11,7 +11,7 @@
 //   F. _erreurGroq : 402 trial_hours_reached marqué .pack ; 402 mensuel, 401, 5xx : libellé inchangé
 //   G. _estRefusPack : corps MAI 402
 //   H. _essaiRefusMessage : message du service ; already_has_key guidé vers « Activate »
-//   I. faux DOM : showErrPack (barre + bouton vers PACK_CHECKOUT_URL || '/'), afficherPlan, _banniereEssai
+//   I. faux DOM : showErrPack (barre + bouton vers PACK_CHECKOUT_URL || '/#pricing'), afficherPlan, _banniereEssai
 //   J. MUTATION : chaque fonction sabotée doit faire rougir au moins un essai
 // Sans réseau, sans clé.     node tools/banc_essai_pack.mjs
 import { readFileSync } from 'node:fs';
@@ -133,7 +133,7 @@ function scenario(source) {
   const ew = dom.els.ew, ancre = ew.children[0];
   ok('I. showErrPack : barre d’erreur visible, texte + un seul bouton .ab vers « / » quand PACK_CHECKOUT_URL est vide',
      ew.classList._v.includes('vis') && ew.textContent === 'ERROR: Votre accès est terminé.\n→ ' && ew.children.length === 1 &&
-     ancre.className === 'ab' && ancre.href === '/' && ancre.textContent === 'Buy a 30-day pack (€9)', JSON.stringify({ t: ew.textContent, href: ancre && ancre.href }));
+     ancre.className === 'ab' && ancre.href === '/#pricing' && ancre.textContent === 'Buy a 30-day pack (€9)', JSON.stringify({ t: ew.textContent, href: ancre && ancre.href }));
   ctx.PACK_CHECKOUT_URL = 'https://exemple.test/checkout';
   ew.children.length = 0;
   ctx.showErrPack('X');
