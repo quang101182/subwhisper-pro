@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙</text></svg>">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
-<title>SubWhisper Pro v1.7.1 — App</title>
+<title>SubWhisper Pro v1.7.2 — App</title>
 <meta name="description" content="AI-powered subtitle generator with multi-pass translation into 73 languages. Drop a video, get SRT, VTT, ASS, TXT or JSON files. Free trial without a card, then €9 for 30 days, no renewal.">
 <link rel="canonical" href="https://sub-whisper.com/">
 <meta property="og:title" content="SubWhisper Pro — AI Subtitle Generator & Translator">
@@ -1134,7 +1134,7 @@ body.light .wt.cur{background:rgba(138,100,0,.2);box-shadow:0 0 0 1px rgba(138,1
 <header>
   <div class="logo">
     <div class="logo-text"><span class="logo-sub">Sub</span><span class="logo-whisper">Whisper</span></div>
-    <span class="ver-badge">Pro v1.7.1</span>
+    <span class="ver-badge">Pro v1.7.2</span>
   </div>
   <div class="hdr-r">
     <div id="apiBar" title="API keys configured" style="display:none">
@@ -1157,6 +1157,7 @@ body.light .wt.cur{background:rgba(138,100,0,.2);box-shadow:0 0 0 1px rgba(138,1
       <div><span id="usageTr">0</span>/<span id="usageTrMax">500</span> translations</div>
       <div id="usageHours" style="display:none;color:#eab308;font-weight:600"></div>
       <div id="usagePlan" style="display:none"></div>
+      <div id="usageBuy" style="display:none"><a href="/#pricing" data-pack target="_blank" style="color:var(--accent);font-weight:600">Buy a 30-day pack (€9)</a></div>
     </div>
     <button class="icon-btn" id="cfgBtn" onclick="toggleConfig()" title="Settings" style="display:none">&#9881;&#65039;</button>
     <button class="icon-btn" id="thmBtn" onclick="toggleTheme()" title="Theme">&#127769;</button>
@@ -1721,7 +1722,7 @@ body.light .wt.cur{background:rgba(138,100,0,.2);box-shadow:0 0 0 1px rgba(138,1
 </div>
 
 <footer>
-  <span class="ft">SubWhisper Pro v1.7.1</span>
+  <span class="ft">SubWhisper Pro v1.7.2</span>
   <span class="ft">Whisper &middot; 73 languages</span>
 </footer>
 
@@ -2136,6 +2137,8 @@ function afficherPlan(cfg) {
   var texte = libellePlan(cfg);
   el.textContent = texte;
   el.style.display = texte ? '' : 'none';
+  var achat = document.getElementById('usageBuy');   // v1.7.2 : pendant l'essai, le lien d'achat reste visible
+  if (achat) achat.style.display = cfg && cfg.plan === 'try' ? '' : 'none';
   if (texte && cfg.monthlyUsage && cfg.limits) document.getElementById('usageMeter').style.display = '';
 }
 // v1.7.0 — refus de /config (fonction pure, testée au banc) : null = libellé actuel (« Invalid license key »).
@@ -4836,7 +4839,7 @@ async function exportDiag() {
   var engine = getAIEngine();
   var diag = {
     type: 'DIAG',
-    version: 'pro-v1.7.1',
+    version: 'pro-v1.7.2',
     date: new Date().toISOString(),
     file: origName || 'unknown',
     lang_source: src,
@@ -5948,7 +5951,7 @@ function analyzeSRT(srtContent) {
   } else {
     // SRT Latin (déjà traduit ou source latine)
     if (halluc > 2) suggestions.push({ msg: halluc + ' phonetic repetitions', action: 'IA', btnId: 'cleanAIBtn', fn: 'cleanAI' });
-    if (enDrift > 3) suggestions.push({ msg: enDrift + ' untranslated EN block' + (enDrift > 1 ? 's' : ''), action: 'TRAD', btnId: 'translateBtn', fn: 'translateManual' });
+    if (enDrift > 3 && ['', 'same', 'en'].indexOf((document.getElementById('outLangMain') || {}).value || '') === -1) suggestions.push({ msg: enDrift + ' untranslated EN block' + (enDrift > 1 ? 's' : ''), action: 'TRAD', btnId: 'translateBtn', fn: 'translateManual' });
     if (missApo > 1) suggestions.push({ msg: missApo + ' apostrophe errors', action: 'IA', btnId: 'cleanAIBtn', fn: 'cleanAI' });
     // FORMAT suggéré si lignes longues
     var avgChars = blocks.reduce(function(s, b) { return s + b.text.length; }, 0) / (blocks.length || 1);
@@ -6111,37 +6114,49 @@ function clientDetectForeign(blocks, targetLang) {
     ar: /[\u0600-\u06ff]/,
     hi: /[\u0900-\u097f]/
   };
-  // Mots fonctionnels / caractères distinctifs par langue latine cible
-  var hints = {
-    fr: /[éèêëàâùûôîïçœæ]|\b(?:le|la|les|un|une|des|je|tu|il|elle|nous|vous|et|est|que|qui|dans|sur|par|pour|avec|pas|mais|ce|ne|en|du|au)\b/i,
-    en: /\b(?:the|a|an|is|are|was|were|have|has|will|would|can|and|or|but|if|in|on|at|to|for|of|with|by|from|that|this|it|he|she|we|you|they|i|not)\b/i,
-    es: /[áéíóúüñ]|\b(?:el|la|los|las|un|una|y|es|que|en|de|con|por|para|se|no)\b/i,
-    de: /[äöüß]|\b(?:der|die|das|ein|eine|und|ist|nicht|ich|du|er|sie|wir|ihr|in|auf|mit|für|von|zu)\b/i,
-    pt: /[ãõâêôáéíóúà]|\b(?:o|a|os|as|um|uma|e|é|que|em|de|com|por|para|se|não|me|nos)\b/i,
-    it: /[àèéìíîòóùú]|\b(?:il|la|lo|le|gli|un|una|è|che|in|di|con|per|se|non|mi|ci|si)\b/i,
-    nl: /\b(?:de|het|een|en|is|dat|in|van|op|te|voor|niet|met|zijn|maar|ook|hij|zij)\b/i,
-    pl: /[ąćęłńóśźż]|\b(?:jest|nie|to|się|w|na|i|że|jak|do|tak|już|po|za)\b/i,
-    tr: /[ğışöüçİ]|\b(?:bir|bu|ve|de|da|ki|için|ile|var|ben|sen|çok|ama)\b/i,
-    vi: /[àáâãèéêìíòóôõùúýăđơư]|\b(?:là|và|của|trong|có|không|với|được|cho|này|một)\b/i
+  // v1.7.2 : une langue latine se juge par COMPARAISON. Avant, 1 seul mot de la liste cible suffisait à garder la ligne
+  // (« la bulle a 3 tailles » passait pour de l'anglais à cause de « a »). Un doute part à l'IA, jamais en silence.
+  var WORDS = {
+    fr: 'le la les un une des du de et est que qui dans sur par pour avec pas mais ce cette ces ne en au aux je tu il elle on nous vous ils elles mon ma mes ton ta tes son sa ses votre notre plus tout bien très sont suis être fait comme où si se',
+    en: 'the a an is are was were have has had will would can could and or but if in on at to for of with by from that this these it he she we you they i not do does your my his her our their what when where there be been so just no me let go us him them all about up out get got know like one',
+    es: 'el la los las un una unos y es son que en de del al con por para se no lo le me te mi tu su muy más pero como sin porque ella él este esta esto está estoy qué cuando donde hay si ya nos vamos',
+    de: 'der die das den dem des ein eine einen und ist sind nicht ich du er sie es wir ihr in auf mit für von zu im am an auch aber wie was wenn hat habe kann mir mich dir noch nur sehr',
+    pt: 'o a os as um uma e é são que em de do da no na dos das com por para se não me nos eu você ele ela mais mas como este esta isso muito foi está seu sua meu minha quando',
+    it: 'il la lo le gli i un una e è sono che in di del della dei con per se non mi ci si ti ma come questo questa più molto ho hai ha al sul nel cosa quando dove anche te lo su da ne ho sei nella alla mio tuo suo',
+    nl: 'de het een en is zijn dat die dit in van op te voor niet met maar ook hij zij ze ik je jij we wij er aan als naar bij wat hebben heeft kan nog wel geen',
+    pl: 'jest nie to się w na i że jak do tak już po za z o ale co czy ja ty on ona my są być mam ma dla od przez tylko jego jej',
+    tr: 'bir bu ve de da ki için ile var yok ben sen o biz siz çok ama ne mi mı gibi daha değil evet her şey olarak kadar',
+    vi: 'là và của trong có không với được cho này một những các tôi bạn anh em rất nhưng khi thì đã sẽ người ở đi'
   };
+  var CHARS = { fr: /[êëâùûîïçœæ]/i, es: /[ñ¿¡]/i, de: /[äß]/i, pt: /[ãõ]/i, it: /[ìò]/i, pl: /[ąćęłńśźż]/i, tr: /[ğışİ]/, vi: /[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i };
+  function score(text, lang) {
+    var list = ' ' + WORDS[lang] + ' ', seen = {}, n = 0;
+    (text.toLowerCase().match(/[a-z\u00e0-\u024f\u1e00-\u1eff]+/g) || []).forEach(function(w) {
+      if (!seen[w] && list.indexOf(' ' + w + ' ') !== -1) { seen[w] = 1; n++; }
+    });
+    return n + (CHARS[lang] && CHARS[lang].test(text) ? 2 : 0);
+  }
   var targetScript = targetScripts[targetLang];
-  var hint = hints[targetLang];
   var toTranslate = [], toKeep = [], uncertain = [];
   blocks.forEach(function(blk, i) {
     var text = blk.text.trim();
-    if (!text) { toKeep.push(i); return; }
-    var words = text.split(/\s+/).filter(Boolean).length;
+    if (!/[a-z\u00c0-\u024f\u1e00-\u1eff]/i.test(text) && !NonLatin.test(text)) { toKeep.push(i); return; } // vide, chiffres, notes
     if (targetScript) {
-      // Cible non-latine (JA/ZH/KO/RU/AR/HI) : présence du script cible = garder
-      if (targetScript.test(text)) { toKeep.push(i); return; }
-      if (words <= 2) toKeep.push(i); else toTranslate.push(i);
-    } else {
-      // Cible latine : non-latin = étranger certain
-      if (NonLatin.test(text)) { toTranslate.push(i); return; }
-      if (hint && hint.test(text)) { toKeep.push(i); return; }
-      // Latin ambigu : court = garder, long = incertain (IA tranche)
-      if (words <= 2) toKeep.push(i); else uncertain.push(i);
+      // Cible non latine : son écriture = garder ; du chinois sans kana n'est pas forcément du japonais
+      if (targetScript.test(text)) {
+        if (targetLang === 'ja' && !/[\u3040-\u30ff]/.test(text)) uncertain.push(i); else toKeep.push(i);
+        return;
+      }
+      if (NonLatin.test(text) || text.split(/\s+/).length > 2) toTranslate.push(i); else uncertain.push(i);
+      return;
     }
+    if (NonLatin.test(text)) { toTranslate.push(i); return; }
+    if (!WORDS[targetLang]) { uncertain.push(i); return; }
+    var mine = score(text, targetLang), best = 0;
+    Object.keys(WORDS).forEach(function(l) { if (l !== targetLang) best = Math.max(best, score(text, l)); });
+    if (mine >= 2 && mine >= best + 2) toKeep.push(i);
+    else if (best >= 2 && best >= mine + 2) toTranslate.push(i);
+    else uncertain.push(i);
   });
   return { toTranslate: toTranslate, toKeep: toKeep, uncertain: uncertain };
 }
@@ -6328,6 +6343,7 @@ async function translateManual() {
       if (btn) btn.innerHTML = '\ud83c\udf10 ...';
       translated = await translateSRT(raw, src, tgt);
     }
+    var _left = useHybrid ? clientDetectForeign(correctedTexts.map(function(t) { return { text: t }; }), tgt).toTranslate.length : 0;
     if (!translated || translated === raw) {
       toastClear(); toast('Translation unchanged — check keys and source language'); return;
     }
@@ -6344,7 +6360,7 @@ async function translateManual() {
     }
     toastClear();
     toast(useHybrid
-      ? '🌐 Patch complete (' + engine + ') — ' + nbBlocks + ' blocks' + (_secondIdx && _secondIdx.length > 0 ? ' (+2nd pass: ' + _secondIdx.length + ')' : '')
+      ? '🌐 ' + foreignIdx.length + ' of ' + nbBlocks + ' blocks translated (' + engine + ')' + (_left ? ' — ⚠ ' + _left + ' may still need it, check them' : '')
       : '🌐 Translated (' + engine + ') → ' + tgt.toUpperCase());
     validateSRT(true);
     updateDiffBtn();
@@ -7012,6 +7028,8 @@ function _banniereEssai(d) {
   var fin = _dateCourte(d.expiresAt);
   ligne.textContent = 'Free trial: ' + Math.round(((d.trial && d.trial.limit_seconds) || 600) / 60) + ' minutes of audio' + (fin ? ' · ends ' + fin : '');
   ligne.style.display = '';
+  var achat = document.getElementById('usageBuy');
+  if (achat) achat.style.display = '';
   if (d.limits) {
     document.getElementById('usageTxMax').textContent = d.limits.transcriptions || 2;
     document.getElementById('usageTrMax').textContent = d.limits.translations || 20;

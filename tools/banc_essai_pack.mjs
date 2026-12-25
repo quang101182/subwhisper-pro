@@ -179,10 +179,10 @@ for (const [nom, motif] of [
   ['K. plus aucun lien vers l’ancien abonnement', 'polar_cl_ISvNmYqnooCwY9eHqcqILy5lboRnmKLvhUm7o36nucw'],
 ]) resultats.push([nom, nom.includes('ancien abonnement') ? !SOURCE.includes(motif) : SOURCE.includes(motif)]);
 const compte = re => (SOURCE.match(re) || []).length;
-const versions = compte(/SubWhisper Pro v1\.7\.1/g) + compte(/>Pro v1\.7\.1</g) + compte(/'pro-v1\.7\.1'/g);   // titre, pied de page, badge, DIAG
+const versions = compte(/SubWhisper Pro v1\.7\.2/g) + compte(/>Pro v1\.7\.2</g) + compte(/'pro-v1\.7\.2'/g);   // titre, pied de page, badge, DIAG
 const anciens = compte(/Pro v1\.7\.0|pro-v1\.7\.0|SubWhisper Pro v1\.7\.0|subwhisper-pro-v1\.[67]\.0|pro-v1\.6\.0|Pro v1\.6\.0/g);   // un ancien numéro de VERSION affiché ou de cache
-resultats.push(['K. version 1.7.1 aux 4 endroits de app.html (titre, badge, pied, DIAG), plus d’ancien numéro de version', versions === 4 && anciens === 0, `repères x${versions}, anciens x${anciens}`]);
-resultats.push(['K. sw.js : CACHE subwhisper-pro-v1.7.1', /var CACHE = 'subwhisper-pro-v1\.7\.1';/.test(readFileSync(join(ICI, '..', 'sw.js'), 'utf8'))]);
+resultats.push(['K. version 1.7.2 aux 4 endroits de app.html (titre, badge, pied, DIAG), plus d’ancien numéro de version', versions === 4 && anciens === 0, `repères x${versions}, anciens x${anciens}`]);
+resultats.push(['K. sw.js : CACHE subwhisper-pro-v1.7.2', /var CACHE = 'subwhisper-pro-v1\.7\.2';/.test(readFileSync(join(ICI, '..', 'sw.js'), 'utf8'))]);
 
 for (const [nom, cond, det] of resultats) console.log(`  ${cond ? 'OK   ' : 'ECHEC'} ${nom}${!cond && det ? '  — ' + det : ''}`);
 const bons = resultats.filter(([, c]) => c).length;
