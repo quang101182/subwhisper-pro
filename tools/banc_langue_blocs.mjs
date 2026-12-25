@@ -44,4 +44,14 @@ for (const [nom, de, vers] of [["1 mot suffit pour garder", 'mine >= 2 && mine >
   if (!code.includes(de)) { console.log('  SABOTAGE INAPPLICABLE', nom); muets++; continue; }
   const n = essais(charger(code.replace(de, vers))).ko.length; console.log(`sabotage « ${nom} » : ${n} rouges`); if (!n) muets++;
 }
-process.exit(r.ko.length || muets ? 1 : 0);
+// v1.7.3 : un message coupé par une progression (toastPersist) ne bloque plus les suivants.
+const i0 = src.indexOf('var _toastQueue = [];'), i1 = src.indexOf('\n}\n', src.indexOf('function toastClear(')) + 3;
+function messageVu(c) {
+  const el = { textContent: '', classList: { add() {}, remove() {} } };
+  const m = new Function('document', 'setTimeout', 'clearTimeout', '_toastApply', c + ';return { toast, toastPersist, toastClear }')({ getElementById: () => el }, () => 1, () => {}, () => {});
+  m.toast('Exported'); m.toastPersist('translating...'); m.toastClear(); m.toast('6 of 6 blocks translated'); return el.textContent;
+}
+const vu = messageVu(src.slice(i0, i1)) === '6 of 6 blocks translated';
+const rouge = messageVu(src.slice(i0, i1).replace(/_toastActive = false;   \/\/ v1\.7\.3[^\n]*/, '').replace("t._timer = null; _toastActive = false;\n", 't._timer = null;\n')) !== '6 of 6 blocks translated';
+console.log('message final affiché :', vu, '| sabotage rouge :', rouge);
+process.exit(r.ko.length || muets || !vu || !rouge ? 1 : 0);

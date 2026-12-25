@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙</text></svg>">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
-<title>SubWhisper Pro v1.7.2 — App</title>
+<title>SubWhisper Pro v1.7.3 — App</title>
 <meta name="description" content="AI-powered subtitle generator with multi-pass translation into 73 languages. Drop a video, get SRT, VTT, ASS, TXT or JSON files. Free trial without a card, then €9 for 30 days, no renewal.">
 <link rel="canonical" href="https://sub-whisper.com/">
 <meta property="og:title" content="SubWhisper Pro — AI Subtitle Generator & Translator">
@@ -1134,7 +1134,7 @@ body.light .wt.cur{background:rgba(138,100,0,.2);box-shadow:0 0 0 1px rgba(138,1
 <header>
   <div class="logo">
     <div class="logo-text"><span class="logo-sub">Sub</span><span class="logo-whisper">Whisper</span></div>
-    <span class="ver-badge">Pro v1.7.2</span>
+    <span class="ver-badge">Pro v1.7.3</span>
   </div>
   <div class="hdr-r">
     <div id="apiBar" title="API keys configured" style="display:none">
@@ -1157,7 +1157,7 @@ body.light .wt.cur{background:rgba(138,100,0,.2);box-shadow:0 0 0 1px rgba(138,1
       <div><span id="usageTr">0</span>/<span id="usageTrMax">500</span> translations</div>
       <div id="usageHours" style="display:none;color:#eab308;font-weight:600"></div>
       <div id="usagePlan" style="display:none"></div>
-      <div id="usageBuy" style="display:none"><a href="/#pricing" data-pack target="_blank" style="color:var(--accent);font-weight:600">Buy a 30-day pack (€9)</a></div>
+      <div id="usageBuy" style="display:none"><a href="/#pricing" data-pack target="_blank" style="display:inline-block;padding:8px 0;color:var(--accent);font-weight:600">Buy a 30-day pack (€9)</a></div>
     </div>
     <button class="icon-btn" id="cfgBtn" onclick="toggleConfig()" title="Settings" style="display:none">&#9881;&#65039;</button>
     <button class="icon-btn" id="thmBtn" onclick="toggleTheme()" title="Theme">&#127769;</button>
@@ -1722,7 +1722,7 @@ body.light .wt.cur{background:rgba(138,100,0,.2);box-shadow:0 0 0 1px rgba(138,1
 </div>
 
 <footer>
-  <span class="ft">SubWhisper Pro v1.7.2</span>
+  <span class="ft">SubWhisper Pro v1.7.3</span>
   <span class="ft">Whisper &middot; 73 languages</span>
 </footer>
 
@@ -3971,7 +3971,7 @@ function toast(msg) {
 function toastPersist(msg) {
   var t = document.getElementById('toast');
   if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); }
-  clearTimeout(t._timer); t._timer = null;
+  clearTimeout(t._timer); t._timer = null; _toastActive = false;   // v1.7.3 : sinon tous les messages suivants restent bloqués
   t.textContent = msg;
   _toastApply(t, msg);
   t.classList.add('toast-vis');
@@ -3979,7 +3979,7 @@ function toastPersist(msg) {
 function toastClear() {
   var t = document.getElementById('toast');
   if (!t) return;
-  clearTimeout(t._timer); t._timer = null;
+  clearTimeout(t._timer); t._timer = null; _toastActive = false;
   t.classList.remove('toast-vis');
 }
 
@@ -4839,7 +4839,7 @@ async function exportDiag() {
   var engine = getAIEngine();
   var diag = {
     type: 'DIAG',
-    version: 'pro-v1.7.2',
+    version: 'pro-v1.7.3',
     date: new Date().toISOString(),
     file: origName || 'unknown',
     lang_source: src,
@@ -6360,7 +6360,7 @@ async function translateManual() {
     }
     toastClear();
     toast(useHybrid
-      ? '🌐 ' + foreignIdx.length + ' of ' + nbBlocks + ' blocks translated (' + engine + ')' + (_left ? ' — ⚠ ' + _left + ' may still need it, check them' : '')
+      ? '🌐 ' + foreignIdx.length + ' of ' + nbBlocks + ' blocks translated (' + engine + ')' + (_left ? ' — ⚠ ' + _left + ' may still need it, check them' : ' ✓')
       : '🌐 Translated (' + engine + ') → ' + tgt.toUpperCase());
     validateSRT(true);
     updateDiffBtn();
